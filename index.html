@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0B0C10" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>دخل و خرج من - مدیریت مالی شخصی</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,7 +43,7 @@
       overflow-x: clip;
     }
 
-    /* Main content area with bottom clearance for floating dock & FAB */
+    /* Main content area with clean bottom clearance for dock */
     #main-content {
       width: 100%;
       max-width: 42rem;
@@ -48,7 +51,7 @@
       padding-top: 76px;
       padding-left: 16px;
       padding-right: 16px;
-      padding-bottom: calc(175px + var(--nav-bottom-offset) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(112px + var(--nav-bottom-offset) + env(safe-area-inset-bottom, 0px));
     }
 
     /* Minimal Glass Bar for fixed Header & Floating Dock */
@@ -363,7 +366,7 @@
       border-color: rgba(17, 24, 39, 0.12) !important;
     }
 
-    /* FLOATING DOCK MODES (Minimal Anti-Netlify Logo Overlap) */
+    /* SYMMETRIC BOTTOM NAVIGATION DOCK MODES */
     #bottom-nav {
       position: fixed;
       z-index: 35;
@@ -375,7 +378,7 @@
         0 0 0 1px rgba(255, 255, 255, 0.05),
         inset 0 1px 0 rgba(255, 255, 255, 0.12);
       padding: 6px;
-      transition: left 0.2s ease, right 0.2s ease, bottom 0.2s ease;
+      transition: left 0.2s ease, right 0.2s ease, bottom 0.2s ease, border-radius 0.2s ease;
     }
 
     html.light #bottom-nav {
@@ -386,27 +389,26 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
-    #bottom-nav.dock-netlify-safe {
-      left: 72px;
-      right: 14px;
-      bottom: calc(16px + var(--nav-bottom-offset) + env(safe-area-inset-bottom, 0px));
-    }
-    @media (min-width: 640px) {
-      #bottom-nav.dock-netlify-safe {
-        left: 50%;
-        right: auto;
-        transform: translateX(-50%);
-        width: min(520px, calc(100% - 140px));
-      }
-    }
-
-    #bottom-nav.dock-above-logo {
+    #bottom-nav.dock-floating {
       left: 14px;
       right: 14px;
       max-width: 520px;
       margin: 0 auto;
-      bottom: calc(64px + var(--nav-bottom-offset) + env(safe-area-inset-bottom, 0px));
+      bottom: calc(14px + var(--nav-bottom-offset) + env(safe-area-inset-bottom, 0px));
     }
+
+    #bottom-nav.dock-pinned {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-width: 100%;
+      border-radius: 1.25rem 1.25rem 0 0;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      padding: 6px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+
     /* Distinct non-overlapping icon colors for Floating Dock */
     .nav-btn[data-tab="dashboard"] .nav-pill { color: #FB923C; }    /* نارنجی گرم */
     .nav-btn[data-tab="transactions"] .nav-pill { color: #38BDF8; } /* آبی آسمانی */
@@ -731,7 +733,7 @@
   <!-- FLOATING QUICK-ADD (+) BUTTON -->
 
   <!-- FLOATING DOCK (5 TABS) -->
-  <nav id="bottom-nav" class="glass-bar dock-netlify-safe">
+  <nav id="bottom-nav" class="glass-bar dock-floating">
     <div class="grid grid-cols-5 gap-1">
       <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn flex flex-col items-center justify-center py-1 text-zinc-400 transition-colors">
         <div class="nav-pill px-3 py-1.5 rounded-xl mb-0.5 flex items-center justify-center">
@@ -1011,49 +1013,57 @@
 
     function initDynamicPwaAssets() {
       try {
-        const manifestObj = {
-          name: 'دخل و خرج من - مدیریت مالی شخصی',
-          short_name: 'دخل و خرج من',
-          description: 'اپلیکیشن مدیریت دخل و خرج، کارت‌های بانکی، اقساط و پیامک بانکی ایران',
-          start_url: './',
-          display: 'standalone',
-          orientation: 'portrait',
-          background_color: '#0B0C10',
-          theme_color: '#0B0C10',
-          lang: 'fa',
-          dir: 'rtl'
-        };
+        const isRealHttpHost =
+          (location.protocol === 'https:' || location.protocol === 'http:') &&
+          location.origin &&
+          location.origin !== 'null';
 
-        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-        const manifestUrl = URL.createObjectURL(blob);
-        let manLink = document.querySelector('link[rel="manifest"]');
-        if (!manLink) {
-          manLink = document.createElement('link');
-          manLink.rel = 'manifest';
-          document.head.appendChild(manLink);
+        if (!isRealHttpHost) {
+          const manifestObj = {
+            name: 'دخل و خرج من - مدیریت مالی شخصی',
+            short_name: 'دخل و خرج من',
+            description: 'اپلیکیشن مدیریت دخل و خرج، کارت‌های بانکی، اقساط و پیامک بانکی ایران',
+            start_url: './',
+            scope: './',
+            display: 'standalone',
+            orientation: 'portrait',
+            background_color: '#0B0C10',
+            theme_color: '#0B0C10',
+            lang: 'fa',
+            dir: 'rtl'
+          };
+
+          const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          const manifestUrl = URL.createObjectURL(blob);
+          let manLink = document.querySelector('link[rel="manifest"]');
+          if (!manLink) {
+            manLink = document.createElement('link');
+            manLink.rel = 'manifest';
+            document.head.appendChild(manLink);
+          }
+          manLink.href = manifestUrl;
+
+          setTimeout(() => {
+            try {
+              const icon192 = renderIconCanvas(192, false).toDataURL('image/png');
+              let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
+              if (!appleLink) {
+                appleLink = document.createElement('link');
+                appleLink.rel = 'apple-touch-icon';
+                document.head.appendChild(appleLink);
+              }
+              appleLink.href = icon192;
+
+              let favLink = document.querySelector('link[rel="icon"]');
+              if (!favLink) {
+                favLink = document.createElement('link');
+                favLink.rel = 'icon';
+                document.head.appendChild(favLink);
+              }
+              favLink.href = icon192;
+            } catch {}
+          }, 600);
         }
-        manLink.href = manifestUrl;
-
-        setTimeout(() => {
-          try {
-            const icon192 = renderIconCanvas(192, false).toDataURL('image/png');
-            let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
-            if (!appleLink) {
-              appleLink = document.createElement('link');
-              appleLink.rel = 'apple-touch-icon';
-              document.head.appendChild(appleLink);
-            }
-            appleLink.href = icon192;
-
-            let favLink = document.querySelector('link[rel="icon"]');
-            if (!favLink) {
-              favLink = document.createElement('link');
-              favLink.rel = 'icon';
-              document.head.appendChild(favLink);
-            }
-            favLink.href = icon192;
-          } catch {}
-        }, 600);
 
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -1073,7 +1083,8 @@
       const manifest = {
         name: 'دخل و خرج من - مدیریت مالی شخصی',
         short_name: 'دخل و خرج من',
-        start_url: './index.html',
+        start_url: './',
+        scope: './',
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#0B0C10',
@@ -1082,8 +1093,7 @@
         lang: 'fa',
         icons: [
           { src: './icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: './icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+          { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
         ]
       };
       triggerDownload(new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/json' }), 'manifest.json');
@@ -1174,7 +1184,7 @@ self.addEventListener('fetch', (e) => {
         settings: {
           pinEnabled: false,
           pinCode: '',
-          dockMode: 'netlify-safe',
+          dockMode: 'floating',
           bottomNavOffset: 0
         },
         categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
@@ -1217,14 +1227,12 @@ self.addEventListener('fetch', (e) => {
     }
 
     function applyDockSettings() {
-      const mode = state.settings?.dockMode || 'netlify-safe';
-      const offset = Number(state.settings?.bottomNavOffset || 0);
+      const mode = state.settings?.dockMode === 'pinned' ? 'pinned' : 'floating';
+      const offset = mode === 'floating' ? Number(state.settings?.bottomNavOffset || 0) : 0;
       document.documentElement.style.setProperty('--nav-bottom-offset', `${offset}px`);
       const nav = document.getElementById('bottom-nav');
-      nav.classList.remove('dock-netlify-safe', 'dock-above-logo', 'dock-center-pwa');
+      nav.classList.remove('dock-netlify-safe', 'dock-above-logo', 'dock-center-pwa', 'dock-floating', 'dock-pinned');
       nav.classList.add(`dock-${mode}`);
-      if (mode === 'above-logo') document.body.classList.add('dock-is-above');
-      else document.body.classList.remove('dock-is-above');
     }
 
     /* =========================================================================
@@ -1335,7 +1343,7 @@ self.addEventListener('fetch', (e) => {
       const settings = {
         pinEnabled: Boolean(src.settings?.pinEnabled ?? Boolean(src.pin)),
         pinCode: String(src.settings?.pinCode ?? src.pin ?? ''),
-        dockMode: ['netlify-safe', 'above-logo', 'center-pwa'].includes(src.settings?.dockMode) ? src.settings.dockMode : 'netlify-safe',
+        dockMode: src.settings?.dockMode === 'pinned' ? 'pinned' : 'floating',
         bottomNavOffset: Number(src.settings?.bottomNavOffset || 0)
       };
 
@@ -2639,9 +2647,9 @@ self.addEventListener('fetch', (e) => {
        ========================================================================= */
     function renderSettingsTab() {
       const el = document.getElementById('tab-settings');
-      const dockMode = state.settings?.dockMode || 'netlify-safe';
+      const dockMode = state.settings?.dockMode === 'pinned' ? 'pinned' : 'floating';
       const baseUrl = (location.origin && location.origin !== 'null' && !location.protocol.startsWith('blob'))
-        ? `${location.origin}${location.pathname}` : 'https://YOUR-SITE.netlify.app/';
+        ? `${location.origin}${location.pathname}` : 'https://YOUR-DOMAIN/';
       const macroUrl = `${baseUrl}?auto=1&sync=1&sms={sms_message}`;
 
       el.innerHTML = `
@@ -2659,13 +2667,14 @@ self.addEventListener('fetch', (e) => {
 
         <div class="obs-card p-4 flex flex-col gap-2.5">
           <h3 class="text-sm font-bold text-white">موقعیت منوی پایین</h3>
-          <label class="flex items-center justify-between bg-white/[0.03] border ${dockMode === 'netlify-safe' ? 'border-emerald-500/50' : 'border-white/10'} rounded-xl px-3 py-2 cursor-pointer text-xs"><span>ضدتداخل Netlify (پیش‌فرض)</span><input type="radio" name="dockMode" value="netlify-safe" ${dockMode === 'netlify-safe' ? 'checked' : ''} onchange="updateDockMode(this.value)" class="accent-emerald-500" /></label>
-          <label class="flex items-center justify-between bg-white/[0.03] border ${dockMode === 'above-logo' ? 'border-emerald-500/50' : 'border-white/10'} rounded-xl px-3 py-2 cursor-pointer text-xs"><span>بالای لوگو</span><input type="radio" name="dockMode" value="above-logo" ${dockMode === 'above-logo' ? 'checked' : ''} onchange="updateDockMode(this.value)" class="accent-emerald-500" /></label>
-          <label class="flex items-center justify-between bg-white/[0.03] border ${dockMode === 'center-pwa' ? 'border-emerald-500/50' : 'border-white/10'} rounded-xl px-3 py-2 cursor-pointer text-xs"><span>وسط PWA</span><input type="radio" name="dockMode" value="center-pwa" ${dockMode === 'center-pwa' ? 'checked' : ''} onchange="updateDockMode(this.value)" class="accent-emerald-500" /></label>
-          <div class="pt-1">
-            <div class="flex justify-between text-[11px] text-zinc-400 mb-1"><span>فاصله اضافه از پایین</span><span class="num-ltr">${state.settings.bottomNavOffset || 0}px</span></div>
-            <input type="range" min="0" max="48" step="2" value="${state.settings.bottomNavOffset || 0}" oninput="updateBottomNavOffset(this.value)" class="w-full accent-emerald-500" />
-          </div>
+          <label class="flex items-center justify-between bg-white/[0.03] border ${dockMode === 'floating' ? 'border-emerald-500/50' : 'border-white/10'} rounded-xl px-3 py-2 cursor-pointer text-xs"><span>شناور وسط (پیش‌فرض)</span><input type="radio" name="dockMode" value="floating" ${dockMode === 'floating' ? 'checked' : ''} onchange="updateDockMode(this.value)" class="accent-emerald-500" /></label>
+          <label class="flex items-center justify-between bg-white/[0.03] border ${dockMode === 'pinned' ? 'border-emerald-500/50' : 'border-white/10'} rounded-xl px-3 py-2 cursor-pointer text-xs"><span>چسبیده به پایین</span><input type="radio" name="dockMode" value="pinned" ${dockMode === 'pinned' ? 'checked' : ''} onchange="updateDockMode(this.value)" class="accent-emerald-500" /></label>
+          ${dockMode === 'floating' ? `
+            <div class="pt-1">
+              <div class="flex justify-between text-[11px] text-zinc-400 mb-1"><span>فاصله اضافه از پایین</span><span class="num-ltr">${state.settings.bottomNavOffset || 0}px</span></div>
+              <input type="range" min="0" max="48" step="2" value="${state.settings.bottomNavOffset || 0}" oninput="updateBottomNavOffset(this.value)" class="w-full accent-emerald-500" />
+            </div>
+          ` : ''}
         </div>
 
         <div class="obs-card p-4 flex flex-col gap-3">
