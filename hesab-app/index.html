@@ -1,0 +1,3240 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0C10" />
+  <title>دخل و خرج من - مدیریت مالی شخصی</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --nav-bottom-offset: 0px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Native Document Scroll - Single Root Scroller (no nested scroll trap) */
+    html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background-color: #0B0C10;
+      color: #F3F4F6;
+      font-family: 'Vazirmatn', system-ui, Tahoma, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #0B0C10;
+      color: #F3F4F6;
+      font-family: 'Vazirmatn', system-ui, Tahoma, sans-serif;
+      overflow-x: clip;
+    }
+
+    /* Main content area with bottom clearance for floating dock & FAB */
+    #main-content {
+      width: 100%;
+      max-width: 42rem;
+      margin: 0 auto;
+      padding-top: 76px;
+      padding-left: 16px;
+      padding-right: 16px;
+      padding-bottom: calc(175px + var(--nav-bottom-offset) + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Minimal Glass Bar for fixed Header & Floating Dock */
+    .glass-bar {
+      background: rgba(15, 16, 22, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: rgba(255, 255, 255, 0.08);
+      box-shadow: none;
+    }
+
+    /* Distinct non-overlapping colors for Header Icons */
+    #header-theme-btn { color: #FCD34D; border-color: rgba(252, 211, 77, 0.25); background: rgba(252, 211, 77, 0.08); }
+    #header-sms-btn { color: #38BDF8; border-color: rgba(56, 189, 248, 0.25); background: rgba(56, 189, 248, 0.08); }
+    #header-settings-btn { color: #A78BFA; border-color: rgba(167, 139, 250, 0.25); background: rgba(167, 139, 250, 0.08); }
+
+    html.light #header-theme-btn { color: #D97706; border-color: rgba(217, 119, 6, 0.28); background: #FEF3C7; }
+    html.light #header-sms-btn { color: #0284C7; border-color: rgba(2, 132, 199, 0.28); background: #E0F2FE; }
+    html.light #header-settings-btn { color: #7C3AED; border-color: rgba(124, 58, 237, 0.28); background: #EDE9FE; }
+
+    .glass-modal-backdrop {
+      background: rgba(0, 0, 0, 0.68);
+    }
+
+    /* Elevated Layered Cards (Dark & Light depth shadows) */
+    .obs-card {
+      background: #14151B;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        0 14px 30px -10px rgba(0, 0, 0, 0.72),
+        0 4px 10px -4px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-radius: 1rem;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .obs-card-subtle {
+      background: #15171F;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        0 10px 22px -8px rgba(0, 0, 0, 0.65),
+        0 2px 6px -2px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      border-radius: 0.9rem;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .obs-bank-card,
+    .obs-bank-card-1,
+    .obs-bank-card-2,
+    .obs-bank-card-3 {
+      background: linear-gradient(160deg, #1B1E2A 0%, #14161F 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 22px 42px -12px rgba(0, 0, 0, 0.82),
+        0 8px 18px -6px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      border-radius: 1.15rem;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .obs-input {
+      background: #0F1016;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #F3F4F6;
+      border-radius: 0.75rem;
+      transition: border-color 0.15s ease;
+    }
+    .obs-input:focus {
+      outline: none;
+      border-color: rgba(167, 139, 250, 0.6);
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: #A78BFA;
+      color: #111018;
+      font-weight: 700;
+      border-radius: 0.75rem;
+      box-shadow: none;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    .btn-emerald {
+      background: #34D399;
+      color: #062118;
+      font-weight: 700;
+      border-radius: 0.75rem;
+      box-shadow: none;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .btn-emerald:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #E5E7EB;
+      border-radius: 0.75rem;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .btn-ghost:active {
+      transform: scale(0.98);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .num-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* High-contrast Auto SMS Banner (Dark & Light Mode) */
+    #auto-sms-banner-card {
+      background: #1C202E !important;
+      color: #F8FAFC !important;
+      border-width: 2px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+    #auto-sms-banner-card.banner-income {
+      border-color: #34D399 !important;
+      background: linear-gradient(180deg, #132A24 0%, #161B26 100%) !important;
+    }
+    #auto-sms-banner-card.banner-expense {
+      border-color: #FB7185 !important;
+      background: linear-gradient(180deg, #2E151E 0%, #1B1824 100%) !important;
+    }
+    #auto-sms-banner-card .banner-inner-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    html.light #auto-sms-banner-card {
+      background: #FFFFFF !important;
+      color: #0F172A !important;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+    }
+    html.light #auto-sms-banner-card.banner-income {
+      border-color: #10B981 !important;
+      background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%) !important;
+    }
+    html.light #auto-sms-banner-card.banner-expense {
+      border-color: #F43F5E !important;
+      background: linear-gradient(180deg, #FFF1F2 0%, #FFFFFF 100%) !important;
+    }
+    html.light #auto-sms-banner-card .banner-inner-box {
+      background: #F8FAFC;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+    }
+    html.light #auto-sms-banner-card #auto-banner-bank,
+    html.light #auto-sms-banner-card #auto-banner-account {
+      color: #0F172A !important;
+    }
+    html.light #auto-sms-banner-card #auto-banner-amount.text-emerald-300 {
+      color: #059669 !important;
+    }
+    html.light #auto-sms-banner-card #auto-banner-amount.text-rose-300 {
+      color: #E11D48 !important;
+    }
+    html.light #auto-sms-banner-card .banner-undo-btn {
+      background: #FFE4E6 !important;
+      border-color: rgba(225, 29, 72, 0.35) !important;
+      color: #BE123C !important;
+    }
+
+    /* =====================================================================
+       MINIMAL LIGHT MODE (حالت روز مینیمال)
+       ===================================================================== */
+    html.light, html.light body {
+      background-color: #F7F8FA;
+      color: #111827;
+      background-image: none;
+    }
+
+    html.light .glass-bar {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(17, 24, 39, 0.08);
+      box-shadow: none;
+    }
+
+    html.light .glass-modal-backdrop {
+      background: rgba(17, 24, 39, 0.32);
+    }
+
+    html.light #modal-box {
+      background: #FFFFFF;
+      border-color: rgba(17, 24, 39, 0.08);
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.08);
+      color: #111827;
+    }
+
+    html.light .obs-card,
+    html.light .obs-card-subtle {
+      background: #FFFFFF;
+      border: 1px solid rgba(17, 24, 39, 0.08);
+      box-shadow:
+        0 12px 26px -10px rgba(15, 23, 42, 0.14),
+        0 3px 8px -2px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    html.light .obs-bank-card,
+    html.light .obs-bank-card-1,
+    html.light .obs-bank-card-2,
+    html.light .obs-bank-card-3 {
+      background: linear-gradient(160deg, #FFFFFF 0%, #F8FAFC 100%);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow:
+        0 20px 38px -12px rgba(15, 23, 42, 0.18),
+        0 6px 14px -4px rgba(15, 23, 42, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    html.light .obs-input {
+      background: #F9FAFB;
+      border: 1px solid rgba(17, 24, 39, 0.12);
+      color: #111827;
+    }
+    html.light .obs-input::placeholder {
+      color: #9CA3AF;
+    }
+    html.light .obs-input:focus {
+      border-color: #7C6CF6;
+      box-shadow: none;
+    }
+
+    html.light .btn-primary {
+      background: #7C6CF6;
+      color: #ffffff;
+    }
+
+    html.light .btn-emerald {
+      background: #10B981;
+      color: #ffffff;
+    }
+
+    html.light .btn-ghost {
+      background: #F3F4F6;
+      border: 1px solid rgba(17, 24, 39, 0.08);
+      color: #111827;
+    }
+
+    html.light #fab-add {
+      background: linear-gradient(135deg, #FB923C, #EA580C);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
+      border: none;
+    }
+
+    html.light .nav-item-active {
+      color: #C2410C !important;
+    }
+    html.light .nav-item-active .nav-pill {
+      background: #FFEDD5;
+      border: 1px solid rgba(234, 88, 12, 0.25);
+      color: #EA580C;
+    }
+
+    html.light #pin-lock-screen {
+      background: #F7F8FA;
+    }
+    html.light #pin-lock-screen button {
+      background: #FFFFFF;
+      border-color: rgba(17, 24, 39, 0.1);
+      color: #111827;
+    }
+
+    html.light .text-white { color: #111827 !important; }
+    html.light .btn-primary, html.light .btn-emerald, html.light #fab-add { color: #ffffff !important; }
+    html.light .text-zinc-100, html.light .text-zinc-200 { color: #1F2937 !important; }
+    html.light .text-zinc-300 { color: #4B5563 !important; }
+    html.light .text-zinc-400 { color: #6B7280 !important; }
+    html.light .text-zinc-500 { color: #9CA3AF !important; }
+    html.light .text-emerald-400, html.light .text-emerald-300 { color: #059669 !important; }
+    html.light .text-rose-400, html.light .text-rose-300 { color: #E11D48 !important; }
+    html.light .bg-white\/10 { background-color: rgba(17, 24, 39, 0.06) !important; }
+    html.light .bg-white\/\[0\.02\],
+    html.light .bg-white\/\[0\.025\],
+    html.light .bg-white\/\[0\.028\],
+    html.light .bg-white\/\[0\.03\],
+    html.light .bg-white\/\[0\.04\],
+    html.light .bg-white\/\[0\.05\],
+    html.light .bg-white\/\[0\.06\] {
+      background-color: #F3F4F6 !important;
+    }
+    html.light .bg-black\/45, html.light .bg-black\/60 {
+      background-color: #F3F4F6 !important;
+    }
+    html.light .border-white\/10,
+    html.light .border-white\/15,
+    html.light .border-white\/\[0\.07\],
+    html.light .border-white\/\[0\.08\] {
+      border-color: rgba(17, 24, 39, 0.08) !important;
+    }
+    html.light .bg-emerald-500\/15 { background-color: #D1FAE5 !important; }
+    html.light .bg-rose-500\/15 { background-color: #FFE4E6 !important; }
+    html.light .bg-white.text-black {
+      background-color: #111827 !important;
+      color: #ffffff !important;
+    }
+    html.light #toast-container > div {
+      background: #FFFFFF !important;
+      color: #111827 !important;
+      border-color: rgba(17, 24, 39, 0.12) !important;
+    }
+
+    /* FLOATING DOCK MODES (Minimal Anti-Netlify Logo Overlap) */
+    #bottom-nav {
+      position: fixed;
+      z-index: 35;
+      border-radius: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow:
+        0 22px 46px -8px rgba(0, 0, 0, 0.88),
+        0 8px 18px -4px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(255, 255, 255, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      padding: 6px;
+      transition: left 0.2s ease, right 0.2s ease, bottom 0.2s ease;
+    }
+
+    html.light #bottom-nav {
+      border-color: rgba(15, 23, 42, 0.11);
+      box-shadow:
+        0 20px 42px -10px rgba(15, 23, 42, 0.24),
+        0 6px 14px -4px rgba(15, 23, 42, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    #bottom-nav.dock-netlify-safe {
+      left: 72px;
+      right: 14px;
+      bottom: calc(16px + var(--nav-bottom-offset) + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 640px) {
+      #bottom-nav.dock-netlify-safe {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: min(520px, calc(100% - 140px));
+      }
+    }
+
+    #bottom-nav.dock-above-logo {
+      left: 14px;
+      right: 14px;
+      max-width: 520px;
+      margin: 0 auto;
+      bottom: calc(64px + var(--nav-bottom-offset) + env(safe-area-inset-bottom, 0px));
+    }
+    /* Distinct non-overlapping icon colors for Floating Dock */
+    .nav-btn[data-tab="dashboard"] .nav-pill { color: #FB923C; }    /* نارنجی گرم */
+    .nav-btn[data-tab="transactions"] .nav-pill { color: #38BDF8; } /* آبی آسمانی */
+    .nav-btn[data-tab="cards"] .nav-pill { color: #A78BFA; }        /* بنفش یاسی */
+    .nav-btn[data-tab="finance"] .nav-pill { color: #34D399; }      /* سبز نعنایی */
+    .nav-btn[data-tab="reports"] .nav-pill { color: #FB7185; }      /* رز مرجانی */
+
+    html.light .nav-btn[data-tab="dashboard"] .nav-pill { color: #EA580C; }
+    html.light .nav-btn[data-tab="transactions"] .nav-pill { color: #0284C7; }
+    html.light .nav-btn[data-tab="cards"] .nav-pill { color: #7C3AED; }
+    html.light .nav-btn[data-tab="finance"] .nav-pill { color: #059669; }
+    html.light .nav-btn[data-tab="reports"] .nav-pill { color: #E11D48; }
+
+    /* Matching active pill & label colors per tab */
+    .nav-btn[data-tab="dashboard"].nav-item-active { color: #FDBA74 !important; }
+    .nav-btn[data-tab="dashboard"].nav-item-active .nav-pill { background: rgba(251, 146, 60, 0.18); border: 1px solid rgba(251, 146, 60, 0.35); color: #FB923C !important; }
+
+    .nav-btn[data-tab="transactions"].nav-item-active { color: #7DD3FC !important; }
+    .nav-btn[data-tab="transactions"].nav-item-active .nav-pill { background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.35); color: #38BDF8 !important; }
+
+    .nav-btn[data-tab="cards"].nav-item-active { color: #C4B5FD !important; }
+    .nav-btn[data-tab="cards"].nav-item-active .nav-pill { background: rgba(167, 139, 250, 0.18); border: 1px solid rgba(167, 139, 250, 0.35); color: #A78BFA !important; }
+
+    .nav-btn[data-tab="finance"].nav-item-active { color: #6EE7B7 !important; }
+    .nav-btn[data-tab="finance"].nav-item-active .nav-pill { background: rgba(52, 211, 153, 0.18); border: 1px solid rgba(52, 211, 153, 0.35); color: #34D399 !important; }
+
+    .nav-btn[data-tab="reports"].nav-item-active { color: #FDA4AF !important; }
+    .nav-btn[data-tab="reports"].nav-item-active .nav-pill { background: rgba(251, 113, 133, 0.18); border: 1px solid rgba(251, 113, 133, 0.35); color: #FB7185 !important; }
+
+    html.light .nav-btn[data-tab="dashboard"].nav-item-active { color: #C2410C !important; }
+    html.light .nav-btn[data-tab="dashboard"].nav-item-active .nav-pill { background: #FFEDD5; border: 1px solid rgba(234, 88, 12, 0.28); color: #EA580C !important; }
+
+    html.light .nav-btn[data-tab="transactions"].nav-item-active { color: #0369A1 !important; }
+    html.light .nav-btn[data-tab="transactions"].nav-item-active .nav-pill { background: #E0F2FE; border: 1px solid rgba(2, 132, 199, 0.28); color: #0284C7 !important; }
+
+    html.light .nav-btn[data-tab="cards"].nav-item-active { color: #6D28D9 !important; }
+    html.light .nav-btn[data-tab="cards"].nav-item-active .nav-pill { background: #EDE9FE; border: 1px solid rgba(124, 58, 237, 0.28); color: #7C3AED !important; }
+
+    html.light .nav-btn[data-tab="finance"].nav-item-active { color: #047857 !important; }
+    html.light .nav-btn[data-tab="finance"].nav-item-active .nav-pill { background: #D1FAE5; border: 1px solid rgba(5, 150, 105, 0.28); color: #059669 !important; }
+
+    html.light .nav-btn[data-tab="reports"].nav-item-active { color: #BE123C !important; }
+    html.light .nav-btn[data-tab="reports"].nav-item-active .nav-pill { background: #FFE4E6; border: 1px solid rgba(225, 29, 72, 0.28); color: #E11D48 !important; }
+
+    .nav-btn .nav-pill {
+      transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+    }
+    .nav-btn:active .nav-pill {
+      transform: scale(0.92);
+    }
+    #fab-add:active {
+      transform: scale(0.94);
+    }
+    #fab-add { display: none; }
+
+    /* Creative Category Bento Grid Picker */
+    .cat-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+    .cat-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 0.55rem 0.25rem;
+      border-radius: 0.85rem;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cat-tile:active {
+      transform: scale(0.94);
+    }
+    .cat-tile-icon {
+      font-size: 1.2rem;
+      line-height: 1;
+      transition: transform 0.16s ease;
+    }
+    .cat-tile-name {
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: #D4D4D8;
+      text-align: center;
+      line-height: 1.2;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    input[name="txCat"]:checked + .cat-tile {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.7);
+      box-shadow: 0 6px 16px -6px rgba(16, 185, 129, 0.45);
+      transform: translateY(-1px);
+    }
+    input[name="txCat"]:checked + .cat-tile .cat-tile-icon {
+      transform: scale(1.15);
+    }
+    input[name="txCat"]:checked + .cat-tile .cat-tile-name {
+      color: #6EE7B7;
+      font-weight: 800;
+    }
+    html.light .cat-tile {
+      background: #F3F4F6;
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    html.light .cat-tile-name {
+      color: #374151;
+    }
+    html.light input[name="txCat"]:checked + .cat-tile {
+      background: #D1FAE5;
+      border-color: #10B981;
+      box-shadow: 0 6px 14px -6px rgba(16, 185, 129, 0.35);
+    }
+    html.light input[name="txCat"]:checked + .cat-tile .cat-tile-name {
+      color: #047857;
+    }
+
+    /* Warm icon base & active colors for Floating Dock */
+    .nav-btn[data-tab="dashboard"] .nav-pill { color: #FDBA74; }
+    .nav-btn[data-tab="transactions"] .nav-pill { color: #FCA5A5; }
+    .nav-btn[data-tab="cards"] .nav-pill { color: #FCD34D; }
+    .nav-btn[data-tab="finance"] .nav-pill { color: #FDBA74; }
+    .nav-btn[data-tab="reports"] .nav-pill { color: #F9A8D4; }
+
+    html.light .nav-btn[data-tab="dashboard"] .nav-pill { color: #EA580C; }
+    html.light .nav-btn[data-tab="transactions"] .nav-pill { color: #E11D48; }
+    html.light .nav-btn[data-tab="cards"] .nav-pill { color: #D97706; }
+    html.light .nav-btn[data-tab="finance"] .nav-pill { color: #C2410C; }
+    html.light .nav-btn[data-tab="reports"] .nav-pill { color: #DB2777; }
+
+    .nav-item-active {
+      color: #FDBA74 !important;
+    }
+    .nav-item-active .nav-pill {
+      background: rgba(251, 146, 60, 0.18);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      color: #FB923C !important;
+    }
+    .nav-btn .nav-pill {
+      transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+    }
+    .nav-btn:active .nav-pill {
+      transform: scale(0.92);
+    }
+
+    /* Splash / Loading Screen */
+    #app-splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #191C2B 0%, #0B0C10 72%);
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #app-splash-screen.splash-hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-logo-wrap {
+      width: 92px;
+      height: 92px;
+      animation: splashPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes splashPulse {
+      0%, 100% { transform: scale(0.97); }
+      50% { transform: scale(1.04); }
+    }
+    .splash-progress-track {
+      width: 170px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-top: 20px;
+    }
+    .splash-progress-bar {
+      width: 45%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FB923C, #A78BFA, #38BDF8, #34D399);
+      animation: splashBar 1.1s ease-in-out infinite;
+    }
+    @keyframes splashBar {
+      0% { transform: translateX(120%); }
+      100% { transform: translateX(-220%); }
+    }
+    html.light #app-splash-screen {
+      background: radial-gradient(circle at 50% 35%, #EEF2FF 0%, #F7F8FA 75%);
+    }
+    html.light #app-splash-screen .splash-title {
+      color: #0F172A !important;
+    }
+    html.light .splash-progress-track {
+      background: rgba(15, 23, 42, 0.1);
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-slide-down {
+      animation: slideDown 0.18s ease-out forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade-up {
+      animation: fadeUp 0.16s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <!-- SPLASH / LOADING SCREEN -->
+  <div id="app-splash-screen" aria-hidden="true">
+    <div id="splash-logo-holder" class="splash-logo-wrap"></div>
+    <div class="splash-title text-lg font-extrabold text-white mt-4">دخل و خرج من</div>
+    <div class="text-[11px] text-zinc-400 mt-1">در حال آماده‌سازی حساب‌ها و پیامک‌ها...</div>
+    <div class="splash-progress-track">
+      <div class="splash-progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- PIN LOCK OVERLAY -->
+  <div id="pin-lock-screen" class="fixed inset-0 z-[100] hidden flex-col items-center justify-center bg-[#0B0C10] px-6">
+    <div class="w-full max-w-xs text-center">
+      <div id="pin-logo-holder" class="mx-auto mb-5 w-16 h-16"></div>
+      <h2 class="text-xl font-bold text-white mb-1">دخل و خرج من</h2>
+      <p id="pin-prompt-text" class="text-xs text-zinc-400 mb-6">رمز عبور ۴ رقمی خود را وارد کنید</p>
+      <div class="flex items-center justify-center gap-4 mb-8" dir="ltr">
+        <span class="pin-dot w-3.5 h-3.5 rounded-full border border-zinc-600 transition-all"></span>
+        <span class="pin-dot w-3.5 h-3.5 rounded-full border border-zinc-600 transition-all"></span>
+        <span class="pin-dot w-3.5 h-3.5 rounded-full border border-zinc-600 transition-all"></span>
+        <span class="pin-dot w-3.5 h-3.5 rounded-full border border-zinc-600 transition-all"></span>
+      </div>
+      <div class="grid grid-cols-3 gap-3.5 max-w-[260px] mx-auto" dir="ltr">
+        <button onclick="enterPinDigit('1')" class="h-14 rounded-2xl bg-[#14151B] border border-white/10 text-xl font-semibold text-white active:scale-95">1</button>
+        <button onclick="enterPinDigit('2')" class="h-14 rounded-2xl bg-[#14151B] border border-white/10 text-xl font-semibold text-white active:scale-95">2</button>
+        <button onclick="enterPinDigit('3')" class="h-14 rounded-2xl bg-[#14151B] border border-white/10 text-xl font-semibold text-white active:scale-95">3</button>
+        <button onclick="enterPinDigit('4')" class="h-14 rounded-2xl bg-[#14151B] border border-white/10 text-xl font-semibold text-white active:scale-95">4</button>
+        <button onclick="enterPinDigit('5')" class="h-14 rounded-2xl bg-[#14151B] border border-white/10 text-xl font-semibold text-white active:scale-95">5</button>
+        <button onclick="enterPinDigit('6')" class="h-14 rounded-2xl bg-[#14151B] border border-white/10 text-xl font-semibold text-white active:scale-95">6</button>
+        <button onclick="enterPinDigit('7')" class="h-14 rounded-2xl bg-[#14151B] border border-white/10 text-xl font-semibold text-white active:scale-95">7</button>
+        <button onclick="enterPinDigit('8')" class="h-14 rounded-2xl bg-[#14151B] border border-white/10 text-xl font-semibold text-white active:scale-95">8</button>
+        <button onclick="enterPinDigit('9')" class="h-14 rounded-2xl bg-[#14151B] border border-white/10 text-xl font-semibold text-white active:scale-95">9</button>
+        <button onclick="clearPinInput()" class="h-14 rounded-2xl bg-[#0F1016] border border-white/5 text-xs text-zinc-400 active:scale-95">پاک</button>
+        <button onclick="enterPinDigit('0')" class="h-14 rounded-2xl bg-[#14151B] border border-white/10 text-xl font-semibold text-white active:scale-95">0</button>
+        <button onclick="backspacePinDigit()" class="h-14 rounded-2xl bg-[#0F1016] border border-white/5 text-lg text-zinc-300 active:scale-95">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIXED TOP HEADER -->
+  <header class="glass-bar fixed top-0 left-0 right-0 z-30 border-b px-4 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div id="header-logo" class="w-9 h-9 shrink-0"></div>
+      <div class="min-w-0">
+        <h1 class="text-sm font-bold text-white leading-tight truncate">دخل و خرج من</h1>
+        <p id="header-shamsi-date" class="text-[11px] text-zinc-400 leading-tight mt-0.5 truncate"></p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button onclick="toggleTheme()" id="header-theme-btn" title="تغییر حالت روز و شب" class="btn-ghost w-9 h-9 flex items-center justify-center text-base">
+        ☀️
+      </button>
+      <button onclick="openSmsPasteModal()" id="header-sms-btn" title="چسباندن سریع پیامک بانکی" class="btn-ghost px-2.5 py-2 text-xs flex items-center gap-1.5">
+        <span>📋</span>
+        <span class="hidden sm:inline">پیامک</span>
+      </button>
+      <button onclick="switchTab('settings')" id="header-settings-btn" title="تنظیمات" class="btn-ghost w-9 h-9 flex items-center justify-center text-base">
+        ⚙️
+      </button>
+    </div>
+  </header>
+
+  <!-- FLOATING MACRODROID AUTO-LOG CONFIRM / UNDO BANNER -->
+  <div id="auto-sms-banner" class="fixed top-[72px] left-3 right-3 z-50 hidden max-w-lg mx-auto anim-slide-down">
+    <div class="rounded-2xl p-4 border-2 banner-income" id="auto-sms-banner-card">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="auto-banner-badge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0"></span>
+          <span id="auto-banner-bank" class="text-sm font-extrabold text-white truncate"></span>
+        </div>
+        <span class="text-[11px] font-bold text-emerald-300 bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-1 rounded-lg shrink-0">✓ ثبت پیامک</span>
+      </div>
+      <div class="banner-inner-box flex items-center justify-between gap-2 mb-3.5 rounded-xl px-3.5 py-2.5">
+        <div id="auto-banner-amount" class="text-xl font-black num-ltr"></div>
+        <div id="auto-banner-account" class="text-xs font-bold text-zinc-100 truncate"></div>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="dismissAutoBanner()" class="btn-emerald py-2.5 text-xs font-extrabold">✓ تأیید</button>
+        <button onclick="editAutoLoggedTx()" class="btn-ghost py-2.5 text-xs font-bold">✏️ تغییر دسته</button>
+        <button onclick="undoAutoLoggedTx()" class="banner-undo-btn py-2.5 text-xs rounded-xl bg-rose-500/25 border border-rose-400/50 text-rose-200 font-extrabold active:scale-95">↩ لغو فوری</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed top-[72px] left-4 right-4 z-50 pointer-events-none flex flex-col items-center gap-2"></div>
+
+  <!-- MAIN DOCUMENT-SCROLLING CONTENT -->
+  <main id="main-content">
+    <section id="tab-dashboard" class="tab-section flex flex-col gap-3.5"></section>
+    <section id="tab-transactions" class="tab-section hidden flex-col gap-3.5"></section>
+    <section id="tab-cards" class="tab-section hidden flex-col gap-3.5"></section>
+    <section id="tab-finance" class="tab-section hidden flex-col gap-3.5"></section>
+    <section id="tab-reports" class="tab-section hidden flex-col gap-3.5"></section>
+    <section id="tab-settings" class="tab-section hidden flex-col gap-3.5"></section>
+  </main>
+
+  <!-- FLOATING QUICK-ADD (+) BUTTON -->
+
+  <!-- FLOATING DOCK (5 TABS) -->
+  <nav id="bottom-nav" class="glass-bar dock-netlify-safe">
+    <div class="grid grid-cols-5 gap-1">
+      <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn flex flex-col items-center justify-center py-1 text-zinc-400 transition-colors">
+        <div class="nav-pill px-3 py-1.5 rounded-xl mb-0.5 flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V19a1.5 1.5 0 0 0 1.5 1.5H17.5A1.5 1.5 0 0 0 19 19V9.5"></path>
+            <path d="M9.5 20.5V14.5h5v6"></path>
+          </svg>
+        </div>
+        <span class="text-[10px] font-medium">خانه</span>
+      </button>
+      <button onclick="switchTab('transactions')" data-tab="transactions" class="nav-btn flex flex-col items-center justify-center py-1 text-zinc-400 transition-colors">
+        <div class="nav-pill px-3 py-1.5 rounded-xl mb-0.5 flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 10h14l-3.5-3.5"></path>
+            <path d="M17 14H3l3.5 3.5"></path>
+          </svg>
+        </div>
+        <span class="text-[10px] font-medium">تراکنش‌ها</span>
+      </button>
+      <button onclick="switchTab('cards')" data-tab="cards" class="nav-btn flex flex-col items-center justify-center py-1 text-zinc-400 transition-colors">
+        <div class="nav-pill px-3 py-1.5 rounded-xl mb-0.5 flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="5" width="19" height="14" rx="3"></rect>
+            <path d="M2.5 10h19"></path>
+            <path d="M7 15h3"></path>
+          </svg>
+        </div>
+        <span class="text-[10px] font-medium">کارت‌ها</span>
+      </button>
+      <button onclick="switchTab('finance')" data-tab="finance" class="nav-btn flex flex-col items-center justify-center py-1 text-zinc-400 transition-colors">
+        <div class="nav-pill px-3 py-1.5 rounded-xl mb-0.5 flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4.5" width="18" height="16.5" rx="2.5"></rect>
+            <path d="M8 2.5v4M16 2.5v4M3 9.5h18"></path>
+            <path d="M8.5 14.5l2 2 5-4"></path>
+          </svg>
+        </div>
+        <span class="text-[10px] font-medium">اقساط</span>
+      </button>
+      <button onclick="switchTab('reports')" data-tab="reports" class="nav-btn flex flex-col items-center justify-center py-1 text-zinc-400 transition-colors">
+        <div class="nav-pill px-3 py-1.5 rounded-xl mb-0.5 flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20h16"></path>
+            <rect x="6" y="12" width="3" height="6" rx="1"></rect>
+            <rect x="10.5" y="7" width="3" height="11" rx="1"></rect>
+            <rect x="15" y="10" width="3" height="8" rx="1"></rect>
+          </svg>
+        </div>
+        <span class="text-[10px] font-medium">گزارش‌ها</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL ROOT -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center glass-modal-backdrop p-0 sm:p-4">
+    <div id="modal-box" class="w-full sm:max-w-md max-h-[86dvh] overflow-y-auto bg-[#14151B] border-t sm:border border-white/10 rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl anim-fade-up"></div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. PERSIAN SHAMSI (JALALI) CALENDAR & NUMBER FORMATTING UTILITIES
+       ========================================================================= */
+    function gregorianToJalali(gy, gm, gd) {
+      var g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+      var gy2 = (gm > 2) ? (gy + 1) : gy;
+      var days = 355666 + (365 * gy) + ~~((gy2 + 3) / 4) - ~~((gy2 + 99) / 100) + ~~((gy2 + 399) / 400) + gd + g_d_m[gm - 1];
+      var jy = -1595 + (33 * ~~(days / 12053));
+      days %= 12053;
+      jy += 4 * ~~(days / 1461);
+      days %= 1461;
+      if (days > 365) {
+        jy += ~~((days - 1) / 365);
+        days = (days - 1) % 365;
+      }
+      var jm = (days < 186) ? 1 + ~~(days / 31) : 7 + ~~((days - 186) / 30);
+      var jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+      return [jy, jm, jd];
+    }
+
+    const SHAMSI_MONTHS = [
+      'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
+      'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
+    ];
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function getTodayShamsiParts() {
+      const now = new Date();
+      const [jy, jm, jd] = gregorianToJalali(now.getFullYear(), now.getMonth() + 1, now.getDate());
+      return { jy, jm, jd };
+    }
+
+    function getTodayShamsi() {
+      const { jy, jm, jd } = getTodayShamsiParts();
+      return `${jy}/${pad2(jm)}/${pad2(jd)}`;
+    }
+
+    function getTodayShamsiReadable() {
+      const { jy, jm, jd } = getTodayShamsiParts();
+      return `${jd} ${SHAMSI_MONTHS[jm - 1]} ${jy}`;
+    }
+
+    function getCurrentTimeStr() {
+      const now = new Date();
+      return `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+    }
+
+    function normalizeDigits(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/[۰-۹]/g, d => String.fromCharCode(d.charCodeAt(0) - 1728))
+        .replace(/[٠-٩]/g, d => String.fromCharCode(d.charCodeAt(0) - 1584))
+        .replace(/٬/g, ',')
+        .replace(/،/g, ',')
+        .replace(/ك/g, 'ک')
+        .replace(/ي/g, 'ی')
+        .replace(/ة/g, 'ه');
+    }
+
+    function formatToman(num, showUnit = true) {
+      const n = Math.round(Number(num) || 0);
+      const formatted = Math.abs(n).toLocaleString('en-US');
+      const sign = n < 0 ? '-' : '';
+      return showUnit ? `${sign}${formatted} تومان` : `${sign}${formatted}`;
+    }
+
+    function formatCardNumber(num) {
+      const clean = normalizeDigits(num || '').replace(/\D/g, '').slice(0, 16);
+      return clean.replace(/(.{4})/g, '$1 ').trim();
+    }
+
+    function formatNumberInput(el) {
+      const raw = normalizeDigits(el.value || '').replace(/[^\d]/g, '');
+      el.value = raw ? Number(raw).toLocaleString('en-US') : '';
+    }
+
+    function parseFormattedNumber(val) {
+      const raw = normalizeDigits(String(val || '')).replace(/[^\d]/g, '');
+      return raw ? parseInt(raw, 10) : 0;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    /* =========================================================================
+       2. IRANIAN BANK BIN (6-DIGIT CARD PREFIX) AUTO-DETECTION
+       ========================================================================= */
+    const IRAN_BANK_BINS = {
+      '603799': 'بانک ملی ایران',
+      '504172': 'بانک قرض‌الحسنه رسالت',
+      '621986': 'بلوبانک / سامان',
+      '610433': 'بانک ملت',
+      '603769': 'بانک صادرات',
+      '627353': 'بانک تجارت',
+      '585983': 'بانک تجارت',
+      '589210': 'بانک سپه',
+      '502229': 'بانک پاسارگاد',
+      '622106': 'بانک پارسیان',
+      '603770': 'بانک کشاورزی',
+      '628023': 'بانک مسکن',
+      '589463': 'بانک رفاه',
+      '504706': 'بانک شهر',
+      '639346': 'بانک سینا',
+      '627412': 'بانک اقتصاد نوین',
+      '636214': 'بانک آینده',
+      '606373': 'بانک قرض‌الحسنه مهر ایران',
+      '627760': 'پست بانک ایران',
+      '627488': 'بانک کارآفرین',
+      '502908': 'بانک توسعه تعاون',
+      '639607': 'بانک سرمایه',
+      '502938': 'بانک دی',
+      '627381': 'بانک انصار (سپه)'
+    };
+
+    function detectBankFromCard(cardStr) {
+      const clean = normalizeDigits(cardStr || '').replace(/\D/g, '');
+      if (clean.length >= 6) {
+        const prefix = clean.slice(0, 6);
+        if (prefix === '621986' && clean.startsWith('62198619')) return 'بلوبانک';
+        return IRAN_BANK_BINS[prefix] || '';
+      }
+      return '';
+    }
+
+    /* =========================================================================
+       3. MINIMAL WALLET LOGO & DYNAMIC PWA MANIFEST / SW
+       ========================================================================= */
+    const APP_LOGO_SVG = `
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <defs>
+          <linearGradient id="dkFrame" x1="8" y1="8" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#34D399"/>
+            <stop offset="50%" stop-color="#38BDF8"/>
+            <stop offset="100%" stop-color="#A78BFA"/>
+          </linearGradient>
+          <linearGradient id="dkWallet" x1="22" y1="36" x2="98" y2="88" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1E293B"/>
+            <stop offset="100%" stop-color="#0F172A"/>
+          </linearGradient>
+        </defs>
+        <rect x="5" y="5" width="110" height="110" rx="28" fill="#0F1219" stroke="url(#dkFrame)" stroke-width="4.5"/>
+        <path d="M26 44C26 37.3726 31.3726 32 38 32H82C88.6274 32 94 37.3726 94 44V78C94 84.6274 88.6274 90 82 90H38C31.3726 90 26 84.6274 26 78V44Z" fill="url(#dkWallet)" stroke="#38BDF8" stroke-width="3"/>
+        <path d="M35 32L76 23C80.5 22 84 25.5 84 30V32" stroke="#34D399" stroke-width="3.2" stroke-linecap="round"/>
+        <rect x="64" y="53" width="30" height="17" rx="8.5" fill="#141B29" stroke="#34D399" stroke-width="2.6"/>
+        <circle cx="73" cy="61.5" r="3.5" fill="#34D399"/>
+        <path d="M38 52H56" stroke="#A78BFA" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M38 68L45 75L56 63" stroke="#FB923C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    `;
+
+    function renderIconCanvas(size, maskable = false) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const pad = maskable ? size * 0.14 : size * 0.04;
+      const w = size - pad * 2;
+      const r = maskable ? size * 0.18 : size * 0.24;
+
+      if (maskable) {
+        ctx.fillStyle = '#0B0C10';
+        ctx.fillRect(0, 0, size, size);
+      }
+
+      const borderGrad = ctx.createLinearGradient(0, 0, size, size);
+      borderGrad.addColorStop(0, '#FB923C');
+      borderGrad.addColorStop(0.35, '#A78BFA');
+      borderGrad.addColorStop(0.7, '#38BDF8');
+      borderGrad.addColorStop(1, '#34D399');
+
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, w, w, r);
+      ctx.fillStyle = '#14151B';
+      ctx.fill();
+      ctx.lineWidth = Math.max(2, size * 0.028);
+      ctx.strokeStyle = borderGrad;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.roundRect(size * 0.2, size * 0.34, size * 0.6, size * 0.4, size * 0.11);
+      ctx.fillStyle = 'rgba(56,189,248,0.12)';
+      ctx.fill();
+      ctx.lineWidth = Math.max(2, size * 0.026);
+      ctx.strokeStyle = '#38BDF8';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(size * 0.2, size * 0.46);
+      ctx.lineTo(size * 0.8, size * 0.46);
+      ctx.strokeStyle = '#A78BFA';
+      ctx.lineWidth = Math.max(2, size * 0.022);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.roundRect(size * 0.56, size * 0.49, size * 0.2, size * 0.11, size * 0.055);
+      ctx.fillStyle = '#34D399';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(size * 0.62, size * 0.545, size * 0.024, 0, Math.PI * 2);
+      ctx.fillStyle = '#062118';
+      ctx.fill();
+
+      return canvas;
+    }
+
+    function initDynamicPwaAssets() {
+      try {
+        const manifestObj = {
+          name: 'دخل و خرج من - مدیریت مالی شخصی',
+          short_name: 'دخل و خرج من',
+          description: 'اپلیکیشن مدیریت دخل و خرج، کارت‌های بانکی، اقساط و پیامک بانکی ایران',
+          start_url: './',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#0B0C10',
+          theme_color: '#0B0C10',
+          lang: 'fa',
+          dir: 'rtl'
+        };
+
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(blob);
+        let manLink = document.querySelector('link[rel="manifest"]');
+        if (!manLink) {
+          manLink = document.createElement('link');
+          manLink.rel = 'manifest';
+          document.head.appendChild(manLink);
+        }
+        manLink.href = manifestUrl;
+
+        setTimeout(() => {
+          try {
+            const icon192 = renderIconCanvas(192, false).toDataURL('image/png');
+            let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
+            if (!appleLink) {
+              appleLink = document.createElement('link');
+              appleLink.rel = 'apple-touch-icon';
+              document.head.appendChild(appleLink);
+            }
+            appleLink.href = icon192;
+
+            let favLink = document.querySelector('link[rel="icon"]');
+            if (!favLink) {
+              favLink = document.createElement('link');
+              favLink.rel = 'icon';
+              document.head.appendChild(favLink);
+            }
+            favLink.href = icon192;
+          } catch {}
+        }, 600);
+
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function downloadCanvasIcon(size, maskable, filename) {
+      const canvas = renderIconCanvas(size, maskable);
+      canvas.toBlob(blob => {
+        triggerDownload(blob, filename);
+        showToast(`فایل ${filename} دانلود شد`);
+      }, 'image/png');
+    }
+
+    function downloadManifestFile() {
+      const manifest = {
+        name: 'دخل و خرج من - مدیریت مالی شخصی',
+        short_name: 'دخل و خرج من',
+        start_url: './index.html',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#0B0C10',
+        theme_color: '#0B0C10',
+        dir: 'rtl',
+        lang: 'fa',
+        icons: [
+          { src: './icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: './icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+        ]
+      };
+      triggerDownload(new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/json' }), 'manifest.json');
+      showToast('فایل manifest.json دانلود شد');
+    }
+
+    function downloadSwFile() {
+      const swCode = `const CACHE_NAME = 'dakhlokharj-v3-minimal';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).catch(() => {}));
+  self.skipWaiting();
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))));
+  self.clients.claim();
+});
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(fetch(e.request).catch(() => caches.match(e.request).then((r) => r || caches.match('./index.html'))));
+});`;
+      triggerDownload(new Blob([swCode], { type: 'application/javascript' }), 'sw.js');
+      showToast('فایل sw.js دانلود شد');
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /* =========================================================================
+       4. CLEAN STATE ARCHITECTURE
+       ========================================================================= */
+    const STORAGE_KEY = 'dakhl_o_kharj_v3_clean';
+    const DEDUP_KEY = 'dakhl_o_kharj_sms_dedup_v3_clean';
+    const THEME_KEY = 'dakhl_theme';
+    let currentTheme = localStorage.getItem(THEME_KEY) || 'dark';
+
+    function applyTheme(theme) {
+      currentTheme = theme === 'light' ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, currentTheme);
+      const htmlEl = document.documentElement;
+      if (currentTheme === 'light') {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+      } else {
+        htmlEl.classList.remove('light');
+        htmlEl.classList.add('dark');
+      }
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) {
+        themeMeta.setAttribute('content', currentTheme === 'light' ? '#F7F8FA' : '#0B0C10');
+      }
+      const btn = document.getElementById('header-theme-btn');
+      if (btn) btn.textContent = currentTheme === 'light' ? '🌙' : '☀️';
+    }
+
+    function toggleTheme() {
+      applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+      renderAll();
+      showToast(currentTheme === 'light' ? 'حالت روز مینیمال فعال شد ☀️' : 'حالت شب مینیمال فعال شد 🌙');
+    }
+
+    const DEFAULT_CATEGORIES = [
+      { id: 'cat_food', name: 'خوراک و رستوران', icon: '🍔', type: 'expense' },
+      { id: 'cat_groceries', name: 'خرید روزمره', icon: '🛒', type: 'expense' },
+      { id: 'cat_transport', name: 'حمل و نقل و سوخت', icon: '🚕', type: 'expense' },
+      { id: 'cat_bills', name: 'قبوض و اینترنت', icon: '⚡', type: 'expense' },
+      { id: 'cat_housing', name: 'مسکن و اجاره', icon: '🏠', type: 'expense' },
+      { id: 'cat_shopping', name: 'خرید و پوشاک', icon: '🛍️', type: 'expense' },
+      { id: 'cat_health', name: 'سلامت و درمان', icon: '💊', type: 'expense' },
+      { id: 'cat_fun', name: 'تفریح و کافه', icon: '☕', type: 'expense' },
+      { id: 'cat_installment', name: 'قسط و وام', icon: '🏦', type: 'expense' },
+      { id: 'cat_salary', name: 'حقوق و درآمد', icon: '💰', type: 'income' },
+      { id: 'cat_gift', name: 'هدیه و پاداش', icon: '🎁', type: 'both' },
+      { id: 'cat_other', name: 'متفرقه', icon: '📌', type: 'both' }
+    ];
+
+    function createCleanInitialState() {
+      return {
+        schemaVersion: 3,
+        settings: {
+          pinEnabled: false,
+          pinCode: '',
+          dockMode: 'netlify-safe',
+          bottomNavOffset: 0
+        },
+        categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
+        accounts: [],
+        transactions: [],
+        installments: [],
+        debts: [],
+        goals: []
+      };
+    }
+
+    let state = loadState();
+    let currentTab = 'dashboard';
+    let financeSubTab = 'installments';
+    let txFilters = { search: '', type: 'all', categoryId: 'all', accountId: 'all', sort: 'newest' };
+    let reportFilters = { period: 'all', mode: 'expense', search: '', type: 'all', categoryId: 'all', accountId: 'all', sort: 'newest' };
+    let lastAutoLoggedAction = null;
+    let revealedCvvIds = new Set();
+    let isNetWorthHidden = true;
+    const _initToday = getTodayShamsiParts();
+    let selectedMonth = { jy: _initToday.jy, jm: _initToday.jm };
+    let reportSelectedMonth = { jy: _initToday.jy, jm: _initToday.jm };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createCleanInitialState();
+        return migrateAnyBackupToV3(JSON.parse(raw));
+      } catch (e) {
+        return createCleanInitialState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('خطا در ذخیره‌سازی حافظه دستگاه', 'error');
+      }
+    }
+
+    function applyDockSettings() {
+      const mode = state.settings?.dockMode || 'netlify-safe';
+      const offset = Number(state.settings?.bottomNavOffset || 0);
+      document.documentElement.style.setProperty('--nav-bottom-offset', `${offset}px`);
+      const nav = document.getElementById('bottom-nav');
+      nav.classList.remove('dock-netlify-safe', 'dock-above-logo', 'dock-center-pwa');
+      nav.classList.add(`dock-${mode}`);
+      if (mode === 'above-logo') document.body.classList.add('dock-is-above');
+      else document.body.classList.remove('dock-is-above');
+    }
+
+    /* =========================================================================
+       5. SMART LEGACY JSON MIGRATION ENGINE
+       ========================================================================= */
+    function normalizeTxType(rawType) {
+      const t = normalizeDigits(String(rawType || '')).toLowerCase().trim();
+      if (['income', 'in', 'deposit', 'credit', 'واریز', 'درآمد', '+'].includes(t)) return 'income';
+      return 'expense';
+    }
+
+    function migrateAnyBackupToV3(raw) {
+      if (!raw || typeof raw !== 'object') return createCleanInitialState();
+
+      // Unwrap nested v2 backup format ({ backupFormat, schemaVersion, data: { ... } })
+      const src = (raw.data && typeof raw.data === 'object' && !Array.isArray(raw.data)) ? raw.data : raw;
+
+      const rawCats = src.categories || src.cats || [];
+      let categories = Array.isArray(rawCats) && rawCats.length
+        ? rawCats.map(c => ({
+            id: c.id || uid('cat'),
+            name: c.name || c.title || 'متفرقه',
+            icon: c.icon || c.emoji || '📌',
+            type: c.type || 'both'
+          }))
+        : JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+
+      if (!categories.some(c => c.id === 'cat_other')) {
+        categories.push({ id: 'cat_other', name: 'متفرقه', icon: '📌', type: 'both' });
+      }
+
+      const rawAccounts = src.accounts || src.cards || src.bankAccounts || [];
+      const accounts = Array.isArray(rawAccounts)
+        ? rawAccounts.map(a => {
+            const expiryCombined = a.expiry || a.expDate || ((a.expYear && a.expMonth) ? `${a.expYear}/${a.expMonth}` : '');
+            return {
+              id: a.id || uid('acc'),
+              bankName: a.bankName || a.bank || a.name || 'بانک',
+              title: a.title || a.accountTitle || a.name || a.bankName || 'حساب بانکی',
+              balance: Math.round(Number(a.balance ?? a.initialBalance ?? a.amount ?? 0)),
+              cardNumber: normalizeDigits(a.cardNumber || a.card || '').replace(/\D/g, ''),
+              sheba: normalizeDigits(a.sheba || a.iban || ''),
+              accountNumber: normalizeDigits(a.accountNumber || a.accNo || a.account || ''),
+              expiry: normalizeDigits(expiryCombined),
+              cvv2: normalizeDigits(a.cvv2 || a.cvv || ''),
+              holderName: a.holderName || a.owner || '',
+              note: a.note || a.bankNote || a.branch || ''
+            };
+          })
+        : [];
+
+      const rawTxs = src.transactions || src.txs || src.expenses || src.records || [];
+      const transactions = Array.isArray(rawTxs)
+        ? rawTxs.map(t => ({
+            id: t.id || uid('tx'),
+            type: normalizeTxType(t.type || t.kind),
+            amount: Math.abs(Math.round(Number(t.amount ?? t.price ?? t.value ?? 0))),
+            title: t.title || t.description || t.desc || t.note || 'تراکنش',
+            categoryId: t.categoryId || t.category || 'cat_other',
+            accountId: t.accountId || t.cardId || '',
+            date: normalizeDigits(t.date || t.shamsiDate || getTodayShamsi()),
+            time: normalizeDigits(t.time || '12:00'),
+            note: t.note || ''
+          }))
+        : [];
+
+      const rawInsts = src.installments || src.recurring || src.loans || src.ghests || [];
+      const installments = Array.isArray(rawInsts)
+        ? rawInsts.map(i => ({
+            id: i.id || uid('inst'),
+            title: i.title || i.name || 'قسط',
+            bank: i.bank || i.bankName || i.lender || i.title || '',
+            principal: Math.max(0, Math.round(Number(i.principal ?? i.principalAmount ?? i.loanAmount ?? 0))),
+            installmentAmount: Math.max(0, Math.round(Number(i.installmentAmount ?? i.amount ?? i.monthlyAmount ?? 0))),
+            totalCount: Math.max(1, Math.round(Number(i.totalCount ?? i.totalInstallments ?? i.count ?? i.months ?? 12))),
+            paidCount: Math.max(0, Math.round(Number(i.paidCount ?? i.paidInstallments ?? i.paid ?? 0))),
+            accountId: i.accountId || '',
+            startDate: normalizeDigits(i.startDate || ''),
+            endDate: normalizeDigits(i.endDate || ''),
+            dueDay: Math.min(31, Math.max(1, Math.round(Number(i.dueDay ?? 1)))),
+            reminderEnabled: i.reminderEnabled !== undefined ? Boolean(i.reminderEnabled) : (i.remindEnabled !== undefined ? Boolean(i.remindEnabled) : true)
+          }))
+        : [];
+
+      const rawDebts = src.debts || src.receivables || [];
+      const debts = Array.isArray(rawDebts)
+        ? rawDebts.map(d => ({
+            id: d.id || uid('debt'),
+            kind: (d.kind === 'receivable' || d.type === 'receivable' || d.type === 'طلب') ? 'receivable' : 'debt',
+            person: d.person || d.name || d.title || 'شخص',
+            totalAmount: Math.max(0, Math.round(Number(d.totalAmount ?? d.amount ?? 0))),
+            paidAmount: Math.max(0, Math.round(Number(d.paidAmount ?? d.paid ?? 0))),
+            dueDate: normalizeDigits(d.dueDate || ''),
+            note: d.note || ''
+          }))
+        : [];
+
+      const rawGoals = src.goals || src.savings || [];
+      const goals = Array.isArray(rawGoals)
+        ? rawGoals.map(g => ({
+            id: g.id || uid('goal'),
+            title: g.title || g.name || 'هدف مالی',
+            targetAmount: Math.max(0, Math.round(Number(g.targetAmount ?? g.target ?? 0))),
+            savedAmount: Math.max(0, Math.round(Number(g.savedAmount ?? g.saved ?? g.current ?? 0)))
+          }))
+        : [];
+
+      const settings = {
+        pinEnabled: Boolean(src.settings?.pinEnabled ?? Boolean(src.pin)),
+        pinCode: String(src.settings?.pinCode ?? src.pin ?? ''),
+        dockMode: ['netlify-safe', 'above-logo', 'center-pwa'].includes(src.settings?.dockMode) ? src.settings.dockMode : 'netlify-safe',
+        bottomNavOffset: Number(src.settings?.bottomNavOffset || 0)
+      };
+
+      return { schemaVersion: 3, settings, categories, accounts, transactions, installments, debts, goals };
+    }
+
+    /* =========================================================================
+       6. IRANIAN BANK SMS SMART PARSER
+       ========================================================================= */
+    const SAMPLE_SMS_LIST = [
+      { label: 'ملی (واریز)', text: `بانك ملي ايران\nانتقال:2,000,000+\nحساب:27008\nمانده:18,582,448\n1004-19:19` },
+      { label: 'ملی (برداشت)', text: `بانك ملي ايران\nبرداشت:970,000-\nحساب:27008\nمانده:6,682,448\n0927-14:25` },
+      { label: 'رسالت (برداشت)', text: `10.2099403.1\n-15,000,000 \n10/04_19:13\nمانده: 424,323,874` },
+      { label: 'رسالت (واریز)', text: `10.2099403.1\n+90,000,000 \n10/04_14:52\nمانده: 440,349,374` },
+      { label: 'بلو (برداشت)', text: `بلو\nبرداشت پول\nسیدعلیرضا عزیز، 3,329,000ریال از حساب شما پرید.\nموجودی: 320,325 ریال\n۱۳:۰۴\n۱۴۰۵.۰۹.۳۰` },
+      { label: 'بلو (واریز)', text: `بلو\nدریافت پل\n سیدعلیرضا عزیز، 140,000,000 ریال به حساب شما نشست.\n موجودی: 141,342,183 ریال\n۱۴:۲۷\n۱۴۰۵.۰۹.۰۳` }
+    ];
+
+    function parseAmountNumber(str) {
+      if (!str) return 0;
+      const cleaned = normalizeDigits(str).replace(/[^\d]/g, '');
+      return cleaned ? parseInt(cleaned, 10) : 0;
+    }
+
+    function splitBankSmsMessages(rawText) {
+      const normalized = normalizeDigits(rawText || '').trim();
+      if (!normalized) return [];
+      const markerRegex = /(?=^(?:بانک\s*ملی|بانك\s*ملي|بلو\s*(?:\r?\n|$)|\d{1,3}\.\d{5,9}\.\d{1,3}\s*(?:\r?\n|$)))/gm;
+      const parts = normalized.split(markerRegex).map(s => s.trim()).filter(Boolean);
+      return parts.length ? parts : [normalized];
+    }
+
+    function parseIranianBankSms(rawText) {
+      let decoded = String(rawText || '').trim();
+      if (!decoded) return null;
+      // Decode double-encoded %252B / %250A if present
+      for (let i = 0; i < 2; i++) {
+        if (/%25[0-9A-Fa-f]{2}/.test(decoded)) {
+          try { decoded = decodeURIComponent(decoded); } catch { break; }
+        }
+      }
+      decoded = decoded.replace(/%2B/gi, '+').replace(/%0A/gi, '\n').replace(/%20/gi, ' ');
+
+      const normalized = normalizeDigits(decoded).trim();
+      if (!normalized) return null;
+
+      const lines = normalized.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const hasRial = /ریال/.test(normalized);
+      const hasToman = /تومان/.test(normalized);
+      const isTomanExplicit = hasToman && !hasRial;
+      const toToman = (val) => isTomanExplicit ? Math.round(val) : Math.round(val / 10);
+
+      let bank = 'بانک';
+      let accountHint = '';
+      let type = null;
+      let rawAmount = 0;
+      let rawBalance = null;
+      let timeStr = getCurrentTimeStr();
+      let dateStr = getTodayShamsi();
+
+      const timeMatch = normalized.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+      if (timeMatch) timeStr = `${pad2(timeMatch[1])}:${timeMatch[2]}`;
+
+      const fullDateMatch = normalized.match(/(14\d{2})[.\/-](0?[1-9]|1[0-2])[.\/-](0?[1-9]|[12]\d|3[01])/);
+      if (fullDateMatch) {
+        dateStr = `${fullDateMatch[1]}/${pad2(fullDateMatch[2])}/${pad2(fullDateMatch[3])}`;
+      } else {
+        const shortDateMatch = normalized.match(/\b(0[1-9]|1[0-2])[\/\-]?(0[1-9]|[12]\d|3[01])(?=[_\-\s]|$)/);
+        if (shortDateMatch) {
+          const { jy } = getTodayShamsiParts();
+          dateStr = `${jy}/${shortDateMatch[1]}/${shortDateMatch[2]}`;
+        }
+      }
+
+      const balMatch = normalized.match(/(?:مانده|موجودی)\s*[:：]?\s*([\d,]+)/);
+      if (balMatch) rawBalance = parseAmountNumber(balMatch[1]);
+
+      const resalatAccMatch = normalized.match(/\b(\d{1,3}\.\d{5,9}\.\d{1,3})\b/);
+
+      if (/^بلو(?:\s|$)|پرید|به حساب شما نشست/.test(normalized)) {
+        bank = 'بلوبانک';
+        accountHint = 'بلو';
+        if (/دریافت\s*(?:پل|پول|پایا|ساتنا)|به حساب شما نشست|واریز/.test(normalized)) type = 'income';
+        else if (/برداشت|پرید|خرید|انتقال وجه/.test(normalized)) type = 'expense';
+
+        const bluAmtMatch =
+          normalized.match(/([\d,]{3,})\s*(?:ریال|تومان)?\s*(?:از حساب|به حساب)/) ||
+          normalized.match(/(?:مبلغ|واریز|برداشت)\s*[:：]?\s*([\d,]{3,})\s*(?:ریال|تومان)?/);
+        if (bluAmtMatch) rawAmount = parseAmountNumber(bluAmtMatch[1]);
+      } else if (/ملی\s*ایران|بانک\s*ملی|ملي\s*ايران|حساب\s*[:：]?\s*\d+/.test(normalized)) {
+        bank = 'بانک ملی ایران';
+        const accMatch = normalized.match(/حساب\s*[:：]?\s*([\d.-]+)/);
+        if (accMatch) accountHint = accMatch[1];
+
+        for (const line of lines) {
+          if (/مانده|موجودی|حساب/.test(line)) continue;
+          const plusMatch = line.match(/([\d,]+)\s*\+/);
+          if (plusMatch) { type = 'income'; rawAmount = parseAmountNumber(plusMatch[1]); break; }
+          const minusMatch = line.match(/([\d,]+)\s*-/);
+          if (minusMatch) { type = 'expense'; rawAmount = parseAmountNumber(minusMatch[1]); break; }
+          const labeledAmt = line.match(/(?:انتقال|واریز|برداشت|خرید|کاهش|افزایش)\s*[:：]?\s*([\d,]{3,})/);
+          if (labeledAmt) {
+            rawAmount = parseAmountNumber(labeledAmt[1]);
+            type = /(?:واریز|افزایش|انتقال)/.test(line) ? 'income' : 'expense';
+            break;
+          }
+        }
+      } else if (resalatAccMatch || /رسالت/.test(normalized)) {
+        bank = 'بانک قرض‌الحسنه رسالت';
+        if (resalatAccMatch) accountHint = resalatAccMatch[1];
+
+        for (const line of lines) {
+          if (/مانده|موجودی/.test(line)) continue;
+          if (resalatAccMatch && line.includes(resalatAccMatch[1])) continue;
+          if (/\d{1,2}[\/\-]\d{1,2}_\d{1,2}:\d{2}/.test(line)) continue;
+
+          const signAmtMatch = line.match(/^([+-])\s*([\d,]{3,})\s*$/) || line.match(/([+-])\s*([\d,]{3,})/);
+          if (signAmtMatch) {
+            type = signAmtMatch[1] === '+' ? 'income' : 'expense';
+            rawAmount = parseAmountNumber(signAmtMatch[2]);
+            break;
+          }
+          const plusEncodedMatch = line.match(/^(?:%2B|2B)\s*([\d,]{3,})/i);
+          if (plusEncodedMatch) {
+            type = 'income';
+            rawAmount = parseAmountNumber(plusEncodedMatch[1]);
+            break;
+          }
+
+          const resalatAmt = line.match(/([\d,]{4,})/);
+          if (resalatAmt) {
+            rawAmount = parseAmountNumber(resalatAmt[1]);
+            type = /واریز|دریافت/.test(normalized) ? 'income' : 'expense';
+            break;
+          }
+        }
+      }
+
+      if (!rawAmount) return null;
+      if (!type) type = /واریز|دریافت|نشست|\+/.test(normalized) ? 'income' : 'expense';
+
+      const amountToman = toToman(rawAmount);
+      const balanceToman = rawBalance !== null ? toToman(rawBalance) : null;
+      const matchedAccount = findMatchingAccount(bank, accountHint);
+
+      return {
+        bank, accountHint, type, amountToman, balanceToman,
+        date: dateStr, time: timeStr,
+        matchedAccountId: matchedAccount ? matchedAccount.id : '',
+        matchedAccountName: matchedAccount ? `${matchedAccount.bankName} (${matchedAccount.title})` : `ایجاد خودکار حساب ${bank}`,
+        title: `${type === 'income' ? 'واریز' : 'برداشت'} ${bank}`,
+        rawText: normalized
+      };
+    }
+
+    function parseIranianBankSmsBatch(rawText) {
+      return splitBankSmsMessages(rawText)
+        .map(msg => parseIranianBankSms(msg))
+        .filter(Boolean);
+    }
+
+    function findMatchingAccount(bankName, accountHint) {
+      if (!state.accounts.length) return null;
+      const hint = normalizeDigits(accountHint || '').replace(/[^\d.]/g, '').trim();
+      if (hint && hint.length >= 3) {
+        const exactAcc = state.accounts.find(a =>
+          a.accountNumber && normalizeDigits(a.accountNumber).trim() === hint
+        );
+        if (exactAcc) return exactAcc;
+        const byAcc = state.accounts.find(a =>
+          a.accountNumber && (normalizeDigits(a.accountNumber).includes(hint) || hint.includes(normalizeDigits(a.accountNumber)))
+        );
+        if (byAcc) return byAcc;
+      }
+      const bankKey = normalizeDigits(bankName || '').replace('بانک', '').replace('قرض‌الحسنه', '').replace('ایران', '').trim();
+      if (bankKey) {
+        const byBank = state.accounts.find(a =>
+          normalizeDigits(a.bankName).includes(bankKey) || normalizeDigits(a.title).includes(bankKey)
+        );
+        if (byBank) return byBank;
+      }
+      return null;
+    }
+
+    function hashSmsText(text) {
+      const s = normalizeDigits(text || '').replace(/\s+/g, ' ').trim();
+      let h = 5381;
+      for (let i = 0; i < s.length; i++) { h = ((h << 5) + h) + s.charCodeAt(i); h = h & h; }
+      return 'sms_' + Math.abs(h).toString(36);
+    }
+
+    function getDedupList() {
+      try { return JSON.parse(localStorage.getItem(DEDUP_KEY) || '[]'); } catch { return []; }
+    }
+    function addDedupHash(hash) {
+      const list = getDedupList();
+      if (!list.includes(hash)) { list.unshift(hash); localStorage.setItem(DEDUP_KEY, JSON.stringify(list.slice(0, 120))); }
+    }
+    function removeDedupHash(hash) {
+      localStorage.setItem(DEDUP_KEY, JSON.stringify(getDedupList().filter(h => h !== hash)));
+    }
+
+    function processIncomingSmsAuto(smsText, shouldSyncBalance = true, bypassDedup = false) {
+      const chunks = splitBankSmsMessages(smsText);
+      if (!chunks.length) { showToast('پیامک بانکی معتبر تشخیص داده نشد', 'error'); return false; }
+
+      let processedCount = 0;
+      let duplicateCount = 0;
+      let lastBannerParsed = null;
+
+      for (const chunk of chunks) {
+        const parsed = parseIranianBankSms(chunk);
+        if (!parsed) continue;
+
+        const hash = hashSmsText(chunk);
+        if (!bypassDedup && getDedupList().includes(hash)) {
+          duplicateCount++;
+          continue;
+        }
+
+        let acc = parsed.matchedAccountId ? getAccount(parsed.matchedAccountId) : null;
+        let createdAccountId = null;
+        let prevBalance = acc ? acc.balance : 0;
+
+        if (!acc) {
+          acc = {
+            id: uid('acc'), bankName: parsed.bank, title: `حساب ${parsed.bank}`,
+            balance: 0, cardNumber: '', sheba: '', accountNumber: parsed.accountHint || '',
+            expiry: '', cvv2: '', holderName: '', note: 'ایجاد خودکار از پیامک بانکی'
+          };
+          state.accounts.push(acc);
+          createdAccountId = acc.id;
+        }
+
+        const newTx = {
+          id: uid('tx'), type: parsed.type, amount: parsed.amountToman,
+          title: parsed.title, categoryId: parsed.type === 'income' ? 'cat_salary' : 'cat_other',
+          accountId: acc.id, date: parsed.date, time: parsed.time,
+          note: `ثبت خودکار از پیامک (${parsed.bank})`
+        };
+
+        state.transactions.unshift(newTx);
+        if (shouldSyncBalance && parsed.balanceToman !== null) acc.balance = parsed.balanceToman;
+        else acc.balance += (parsed.type === 'income' ? parsed.amountToman : -parsed.amountToman);
+
+        addDedupHash(hash);
+        processedCount++;
+
+        parsed.matchedAccountName = `${acc.bankName} (${acc.title})`;
+        lastAutoLoggedAction = { txId: newTx.id, accountId: acc.id, createdAccountId, prevBalance, hash, parsed };
+        lastBannerParsed = parsed;
+      }
+
+      if (processedCount === 0) {
+        if (duplicateCount > 0) showToast('پیامک تکراری نادیده گرفته شد', 'info');
+        else showToast('پیامک بانکی معتبر تشخیص داده نشد', 'error');
+        return false;
+      }
+
+      saveState();
+      showAutoBanner(lastBannerParsed);
+      if (processedCount > 1) showToast(`${processedCount} پیامک بانکی به‌صورت خودکار ثبت شد`);
+      renderAll();
+      return true;
+    }
+
+    function showAutoBanner(parsed) {
+      const banner = document.getElementById('auto-sms-banner');
+      const card = document.getElementById('auto-sms-banner-card');
+      const badge = document.getElementById('auto-banner-badge');
+      const bankEl = document.getElementById('auto-banner-bank');
+      const amtEl = document.getElementById('auto-banner-amount');
+      const accEl = document.getElementById('auto-banner-account');
+
+      const isInc = parsed.type === 'income';
+      if (card) {
+        card.className = isInc
+          ? 'rounded-2xl p-4 border-2 banner-income'
+          : 'rounded-2xl p-4 border-2 banner-expense';
+      }
+      badge.textContent = isInc ? 'واریز +' : 'برداشت -';
+      badge.className = isInc
+        ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-500 text-black'
+        : 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-rose-500 text-white';
+      bankEl.textContent = parsed.bank;
+      amtEl.textContent = `${isInc ? '+' : '-'}${formatToman(parsed.amountToman)}`;
+      amtEl.className = `text-xl font-black num-ltr ${isInc ? 'text-emerald-300' : 'text-rose-300'}`;
+      accEl.textContent = parsed.matchedAccountName;
+      banner.classList.remove('hidden');
+    }
+
+    function dismissAutoBanner() {
+      document.getElementById('auto-sms-banner').classList.add('hidden');
+      lastAutoLoggedAction = null;
+    }
+    function editAutoLoggedTx() {
+      if (!lastAutoLoggedAction) return;
+      const txId = lastAutoLoggedAction.txId;
+      dismissAutoBanner();
+      openTxModal(txId);
+    }
+    function undoAutoLoggedTx() {
+      if (!lastAutoLoggedAction) return;
+      const { txId, accountId, createdAccountId, prevBalance, hash } = lastAutoLoggedAction;
+      state.transactions = state.transactions.filter(t => t.id !== txId);
+      if (createdAccountId) state.accounts = state.accounts.filter(a => a.id !== createdAccountId);
+      else if (accountId) { const acc = getAccount(accountId); if (acc) acc.balance = prevBalance; }
+      removeDedupHash(hash);
+      saveState();
+      dismissAutoBanner();
+      renderAll();
+      showToast('تراکنش خودکار لغو و موجودی بازگردانی شد');
+    }
+
+    function checkUrlForMacroDroidSms() {
+      try {
+        const rawSearch = window.location.search || '';
+        const hasSmsParam = /[?&](?:sms|text|msg)=/.test(rawSearch);
+        if (!hasSmsParam) return;
+        const rawSmsMatch = rawSearch.match(/[?&](?:sms|text|msg)=([^&]*)/);
+        let rawSms = rawSmsMatch ? rawSmsMatch[1] : '';
+        // Preserve '+' as literal plus in query params (URLSearchParams turns '+' into space)
+        rawSms = rawSms.replace(/\+/g, '%2B');
+        let sms = rawSms;
+        try { sms = decodeURIComponent(rawSms); } catch {}
+        sms = sms.trim();
+        const params = new URLSearchParams(rawSearch.replace(/\+/g, '%2B'));
+        const auto = params.get('auto') === '1' || params.get('auto') === 'true';
+        const sync = params.get('sync') !== '0';
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.origin + window.location.pathname);
+        }
+        if (!sms) { showToast('متن پیامک در لینک خالی است', 'error'); return; }
+        if (auto) processIncomingSmsAuto(sms, sync, false);
+        else openSmsPasteModal(sms);
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       7. TOAST, MODAL & CLIPBOARD
+       ========================================================================= */
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const border = type === 'error' ? 'border-rose-500/40 text-rose-300' : 'border-white/15 text-white';
+      el.className = `px-4 py-2.5 rounded-xl bg-[#14151B] border ${border} text-xs font-medium shadow-lg anim-slide-down max-w-sm text-center`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2600);
+    }
+
+    function openModal(html) {
+      const root = document.getElementById('modal-root');
+      const box = document.getElementById('modal-box');
+      box.innerHTML = html;
+      root.classList.remove('hidden');
+      root.classList.add('flex');
+    }
+
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      root.classList.add('hidden');
+      root.classList.remove('flex');
+    }
+
+    document.getElementById('modal-root').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-root') closeModal();
+    });
+
+    function copyText(text, label = 'متن') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`${label} کپی شد`);
+      } catch {
+        showToast('امکان کپی وجود ندارد', 'error');
+      }
+    }
+
+    /* =========================================================================
+       8. NAVIGATION & RENDER DISPATCHER
+       ========================================================================= */
+    function switchTab(tab) {
+      currentTab = tab;
+      document.body.classList.toggle('hide-fab', ['transactions', 'cards', 'finance', 'reports'].includes(tab));
+      document.querySelectorAll('.tab-section').forEach(s => {
+        s.classList.add('hidden');
+        s.classList.remove('flex');
+      });
+      const activeSection = document.getElementById(`tab-${tab}`);
+      activeSection.classList.remove('hidden');
+      activeSection.classList.add('flex');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.add('nav-item-active');
+          btn.classList.remove('text-zinc-400');
+        } else {
+          btn.classList.remove('nav-item-active');
+          btn.classList.add('text-zinc-400');
+        }
+      });
+
+      const settingsBtn = document.getElementById('header-settings-btn');
+      if (tab === 'settings') settingsBtn.classList.add('border-emerald-500/50', 'bg-emerald-500/15');
+      else settingsBtn.classList.remove('border-emerald-500/50', 'bg-emerald-500/15');
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      renderAll();
+    }
+
+    function renderAll() {
+      document.getElementById('header-shamsi-date').textContent = getTodayShamsiReadable();
+      if (currentTab === 'dashboard') renderDashboard();
+      if (currentTab === 'transactions') renderTransactionsTab();
+      if (currentTab === 'cards') renderCardsTab();
+      if (currentTab === 'finance') renderFinanceTab();
+      if (currentTab === 'reports') renderReportsTab();
+      if (currentTab === 'settings') renderSettingsTab();
+    }
+
+    function getCategory(id) {
+      return state.categories.find(c => c.id === id) || { id: 'cat_other', name: 'متفرقه', icon: '📌', type: 'both' };
+    }
+    function getAccount(id) {
+      return state.accounts.find(a => a.id === id);
+    }
+    function getInstallmentDaysLeft(dueDay) {
+      const { jd } = getTodayShamsiParts();
+      let diff = Number(dueDay) - jd;
+      if (diff < 0) diff += 30;
+      return diff;
+    }
+
+    /* =========================================================================
+       9. TAB 1: DASHBOARD
+       ========================================================================= */
+    function changeDashboardMonth(delta) {
+      let { jy, jm } = selectedMonth;
+      jm += delta;
+      if (jm > 12) { jm = 1; jy += 1; }
+      if (jm < 1) { jm = 12; jy -= 1; }
+      selectedMonth = { jy, jm };
+      renderDashboard();
+    }
+
+    function resetDashboardMonth() {
+      const { jy, jm } = getTodayShamsiParts();
+      selectedMonth = { jy, jm };
+      renderDashboard();
+    }
+
+    function toggleNetWorthVisibility() {
+      isNetWorthHidden = !isNetWorthHidden;
+      renderDashboard();
+    }
+
+    function renderDashboard() {
+      const el = document.getElementById('tab-dashboard');
+      const totalNetWorth = state.accounts.reduce((s, a) => s + (Number(a.balance) || 0), 0);
+      const todayParts = getTodayShamsiParts();
+      const { jy, jm } = selectedMonth;
+      const isCurrentMonth = (jy === todayParts.jy && jm === todayParts.jm);
+      const monthLabel = `${SHAMSI_MONTHS[jm - 1]} ${jy}`;
+      const monthPrefix = `${jy}/${pad2(jm)}`;
+
+      const monthTxs = state.transactions.filter(t => (t.date || '').startsWith(monthPrefix));
+      const monthlyIncome = monthTxs.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+      const monthlyExpense = monthTxs.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+      const netCashflow = monthlyIncome - monthlyExpense;
+
+      const dueReminders = state.installments
+        .filter(i => i.reminderEnabled && i.paidCount < i.totalCount)
+        .map(i => ({ ...i, daysLeft: getInstallmentDaysLeft(i.dueDay) }))
+        .filter(i => i.daysLeft <= 5)
+        .sort((a, b) => a.daysLeft - b.daysLeft);
+
+      const recentTxs = state.transactions.slice(0, 6);
+
+      el.innerHTML = `
+        <div class="obs-card-subtle px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <button onclick="changeDashboardMonth(-1)" class="w-8 h-8 rounded-lg bg-white/10 text-zinc-200 text-sm font-bold flex items-center justify-center active:scale-95">‹</button>
+          <button onclick="resetDashboardMonth()" class="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-xs font-semibold text-white flex items-center gap-1.5">
+            <span>${monthLabel}</span>
+            ${!isCurrentMonth ? `<span class="text-[10px] text-emerald-400 font-normal">(امروز)</span>` : ''}
+          </button>
+          <button onclick="changeDashboardMonth(1)" class="w-8 h-8 rounded-lg bg-white/10 text-zinc-200 text-sm font-bold flex items-center justify-center active:scale-95">›</button>
+        </div>
+
+        <div class="obs-bank-card p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs text-zinc-400">کل دارایی نقدی</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="toggleNetWorthVisibility()" title="${isNetWorthHidden ? 'نمایش موجودی' : 'مخفی کردن موجودی'}" class="w-7 h-7 rounded-lg bg-white/10 text-xs flex items-center justify-center active:scale-95">
+                ${isNetWorthHidden ? '👁️' : '🙈'}
+              </button>
+              <span class="text-[11px] px-2 py-0.5 rounded-lg bg-white/10 text-zinc-200">${state.accounts.length} حساب</span>
+            </div>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-white num-ltr tracking-tight">
+            ${isNetWorthHidden ? '•••••••• تومان' : formatToman(totalNetWorth)}
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div class="min-w-0">
+              <div class="text-[10px] text-zinc-400 mb-0.5">درآمد</div>
+              <div class="text-xs font-bold text-emerald-400 num-ltr truncate">${monthlyIncome > 0 ? '+' : ''}${formatToman(monthlyIncome, false)}</div>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[10px] text-zinc-400 mb-0.5">هزینه</div>
+              <div class="text-xs font-bold text-rose-400 num-ltr truncate">${monthlyExpense > 0 ? '-' : ''}${formatToman(monthlyExpense, false)}</div>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[10px] text-zinc-400 mb-0.5">خالص</div>
+              <div class="text-xs font-bold num-ltr truncate ${netCashflow >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${netCashflow > 0 ? '+' : ''}${formatToman(netCashflow, false)}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <button onclick="openTxModal()" class="obs-card-subtle p-3 flex flex-col items-center justify-center gap-1.5 active:scale-95">
+            <span class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/35 text-emerald-400 flex items-center justify-center text-base font-extrabold">+</span>
+            <span class="text-[11px] font-medium text-white">تراکنش</span>
+          </button>
+          <button onclick="openSmsPasteModal()" class="obs-card-subtle p-3 flex flex-col items-center justify-center gap-1.5 active:scale-95">
+            <span class="w-8 h-8 rounded-lg bg-sky-500/20 border border-sky-400/35 text-sky-400 flex items-center justify-center text-sm">📋</span>
+            <span class="text-[11px] font-medium text-white">پیامک</span>
+          </button>
+          <button onclick="openAccountModal()" class="obs-card-subtle p-3 flex flex-col items-center justify-center gap-1.5 active:scale-95">
+            <span class="w-8 h-8 rounded-lg bg-violet-500/20 border border-violet-400/35 text-violet-400 flex items-center justify-center text-sm">💳</span>
+            <span class="text-[11px] font-medium text-white">کارت</span>
+          </button>
+        </div>
+
+        ${dueReminders.length ? `
+          <div class="obs-card p-4 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white">🔔 یادآور اقساط نزدیک</span>
+              <button onclick="switchTab('finance')" class="text-[11px] text-emerald-400">همه</button>
+            </div>
+            ${dueReminders.map(inst => `
+              <div class="flex items-center justify-between gap-2 bg-white/[0.03] border border-white/10 rounded-xl px-3 py-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-white truncate">${escapeHtml(inst.title)}</div>
+                  <div class="text-[10px] text-zinc-400">${inst.daysLeft === 0 ? 'سررسید امروز!' : `${inst.daysLeft} روز مانده`}</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-xs font-bold text-rose-400 num-ltr">${formatToman(inst.installmentAmount, false)}</span>
+                  <button onclick="openPayInstallmentModal('${inst.id}')" class="px-2.5 py-1 rounded-lg bg-white text-black text-[10px] font-bold">پرداخت</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        <div class="obs-card p-4 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-white">تراکنش‌های اخیر</h3>
+            ${recentTxs.length ? `<button onclick="switchTab('transactions')" class="text-[11px] text-zinc-400">همه ←</button>` : ''}
+          </div>
+          ${recentTxs.length ? `
+            <div class="flex flex-col gap-2">
+              ${recentTxs.map(tx => renderTxRow(tx)).join('')}
+            </div>
+          ` : `
+            <div class="py-6 px-3 text-center flex flex-col items-center gap-2">
+              <div class="text-xs font-bold text-zinc-200">حساب شما خام و آماده است</div>
+              <p class="text-[11px] text-zinc-400 max-w-xs">اولین کارت بانکی یا تراکنش خود را اضافه کنید.</p>
+              <div class="flex gap-2 mt-1">
+                <button onclick="openAccountModal()" class="btn-ghost px-3.5 py-2 text-xs">+ کارت</button>
+                <button onclick="openTxModal()" class="btn-emerald px-3.5 py-2 text-xs">+ تراکنش</button>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderTxRow(tx) {
+      const cat = getCategory(tx.categoryId);
+      const acc = getAccount(tx.accountId);
+      const isInc = tx.type === 'income';
+      return `
+        <div onclick="openTxModal('${tx.id}')" class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.07] active:bg-white/[0.06] cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-lg bg-white/[0.05] flex items-center justify-center text-base shrink-0">${cat.icon}</div>
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-white truncate">${escapeHtml(tx.title)}</div>
+              <div class="text-[10px] text-zinc-400 truncate mt-0.5">${escapeHtml(cat.name)} • ${acc ? escapeHtml(acc.title) : 'نقدی'} • ${tx.date}</div>
+            </div>
+          </div>
+          <div class="text-left shrink-0">
+            <div class="text-xs font-bold num-ltr ${isInc ? 'text-emerald-400' : 'text-rose-400'}">${isInc ? '+' : '-'}${formatToman(tx.amount, false)}</div>
+            <div class="text-[9px] text-zinc-500">تومان</div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       10. TAB 2: TRANSACTIONS
+       ========================================================================= */
+    function renderTransactionsTab() {
+      const el = document.getElementById('tab-transactions');
+      let filtered = state.transactions.filter(t => {
+        if (txFilters.type !== 'all' && t.type !== txFilters.type) return false;
+        if (txFilters.categoryId !== 'all' && t.categoryId !== txFilters.categoryId) return false;
+        if (txFilters.accountId !== 'all' && t.accountId !== txFilters.accountId) return false;
+        if (txFilters.search) {
+          const q = normalizeDigits(txFilters.search).toLowerCase();
+          const cat = getCategory(t.categoryId);
+          const hay = normalizeDigits(`${t.title} ${t.note} ${cat.name} ${t.amount}`).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (txFilters.sort === 'amount_desc') filtered.sort((a, b) => b.amount - a.amount);
+      else if (txFilters.sort === 'amount_asc') filtered.sort((a, b) => a.amount - b.amount);
+      else if (txFilters.sort === 'oldest') filtered.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+      else filtered.sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+
+      el.innerHTML = `
+        <div class="obs-card p-4 flex flex-col gap-2.5">
+          <input type="text" value="${escapeHtml(txFilters.search)}" oninput="txFilters.search=this.value; renderTransactionsTab()" placeholder="جستجو در عنوان، توضیحات، دسته یا مبلغ..." class="obs-input w-full px-3.5 py-2 text-xs" />
+          <div class="grid grid-cols-3 gap-2">
+            <select onchange="txFilters.type=this.value; renderTransactionsTab()" class="obs-input px-2 py-2 text-[11px]">
+              <option value="all" ${txFilters.type === 'all' ? 'selected' : ''}>همه انواع</option>
+              <option value="expense" ${txFilters.type === 'expense' ? 'selected' : ''}>هزینه‌ها</option>
+              <option value="income" ${txFilters.type === 'income' ? 'selected' : ''}>درآمدها</option>
+            </select>
+            <select onchange="txFilters.categoryId=this.value; renderTransactionsTab()" class="obs-input px-2 py-2 text-[11px]">
+              <option value="all">همه دسته‌ها</option>
+              ${state.categories.map(c => `<option value="${c.id}" ${txFilters.categoryId === c.id ? 'selected' : ''}>${c.icon} ${escapeHtml(c.name)}</option>`).join('')}
+            </select>
+            <select onchange="txFilters.accountId=this.value; renderTransactionsTab()" class="obs-input px-2 py-2 text-[11px]">
+              <option value="all">همه حساب‌ها</option>
+              ${state.accounts.map(a => `<option value="${a.id}" ${txFilters.accountId === a.id ? 'selected' : ''}>${escapeHtml(a.title)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-zinc-400">
+            <span>${filtered.length} تراکنش</span>
+            <select onchange="txFilters.sort=this.value; renderTransactionsTab()" class="bg-transparent text-zinc-300 outline-none">
+              <option value="newest" class="bg-zinc-900" ${txFilters.sort === 'newest' ? 'selected' : ''}>جدیدترین</option>
+              <option value="oldest" class="bg-zinc-900" ${txFilters.sort === 'oldest' ? 'selected' : ''}>قدیمی‌ترین</option>
+              <option value="amount_desc" class="bg-zinc-900" ${txFilters.sort === 'amount_desc' ? 'selected' : ''}>بیشترین مبلغ</option>
+              <option value="amount_asc" class="bg-zinc-900" ${txFilters.sort === 'amount_asc' ? 'selected' : ''}>کمترین مبلغ</option>
+            </select>
+          </div>
+        </div>
+        <div class="obs-card p-4 flex flex-col gap-2">
+          ${filtered.length ? filtered.map(tx => renderTxRow(tx)).join('') : `
+            <div class="py-8 text-center flex flex-col items-center gap-2">
+              <div class="text-xs font-bold text-zinc-300">تراکنشی یافت نشد</div>
+              <button onclick="openTxModal()" class="btn-emerald px-4 py-2 text-xs mt-1">+ تراکنش جدید</button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       11. TAB 3: BANK CARDS
+       ========================================================================= */
+    function renderCardsTab() {
+      const el = document.getElementById('tab-cards');
+      const total = state.accounts.reduce((s, a) => s + (Number(a.balance) || 0), 0);
+
+      el.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="text-sm font-bold text-white">حساب‌ها و کارت‌ها</h2>
+            <p class="text-[11px] text-zinc-400 num-ltr">مجموع: ${formatToman(total)}</p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            ${state.accounts.length >= 2 ? `<button onclick="openTransferModal()" class="btn-ghost px-3 py-2 text-xs">انتقال</button>` : ''}
+            <button onclick="openAccountModal()" class="btn-emerald px-3 py-2 text-xs">+ کارت جدید</button>
+          </div>
+        </div>
+
+        ${state.accounts.length ? `
+          <div class="flex flex-col gap-3">
+            ${state.accounts.map(acc => {
+              const isCvvShown = revealedCvvIds.has(acc.id);
+              return `
+                <div class="obs-bank-card p-4 flex flex-col gap-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-sm font-bold text-white truncate">${escapeHtml(acc.bankName)}</div>
+                      <div class="text-[11px] text-zinc-400 truncate">${escapeHtml(acc.title)} ${acc.holderName ? `• ${escapeHtml(acc.holderName)}` : ''}</div>
+                    </div>
+                    <button onclick="openAccountModal('${acc.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] text-zinc-200 shrink-0">ویرایش</button>
+                  </div>
+                  <div class="text-xl font-extrabold text-white num-ltr">${formatToman(acc.balance)}</div>
+                  ${acc.cardNumber ? `
+                    <div class="flex items-center justify-between gap-2 bg-black/45 border border-white/10 rounded-xl px-3 py-2">
+                      <span class="text-xs font-semibold tracking-wider text-zinc-100 num-ltr truncate">${formatCardNumber(acc.cardNumber)}</span>
+                      <button onclick="copyText('${acc.cardNumber}', 'شماره کارت')" class="text-[10px] px-2 py-0.5 rounded bg-white/10 text-zinc-200 shrink-0">کپی</button>
+                    </div>
+                  ` : ''}
+                  <div class="grid grid-cols-2 gap-2 text-[11px]">
+                    <div class="bg-white/[0.03] border border-white/[0.08] rounded-xl p-2 flex items-center justify-between gap-1 min-w-0">
+                      <div class="min-w-0">
+                        <div class="text-[10px] text-zinc-500">شماره حساب</div>
+                        <div class="text-zinc-200 num-ltr truncate">${escapeHtml(acc.accountNumber || '—')}</div>
+                      </div>
+                      ${acc.accountNumber ? `<button onclick="copyText('${acc.accountNumber}', 'شماره حساب')" class="text-[10px] text-zinc-400 shrink-0">کپی</button>` : ''}
+                    </div>
+                    <div class="bg-white/[0.03] border border-white/[0.08] rounded-xl p-2 flex items-center justify-between gap-1 min-w-0">
+                      <div class="min-w-0">
+                        <div class="text-[10px] text-zinc-500">انقضا / CVV2</div>
+                        <div class="text-zinc-200 num-ltr truncate">${escapeHtml(acc.expiry || '--/--')} • ${isCvvShown ? escapeHtml(acc.cvv2 || '---') : '***'}</div>
+                      </div>
+                      <button onclick="toggleCvv('${acc.id}')" class="text-xs text-zinc-400 shrink-0">${isCvvShown ? '🙈' : '👁️'}</button>
+                    </div>
+                  </div>
+                  ${acc.sheba ? `
+                    <div class="flex items-center justify-between gap-2 bg-white/[0.03] border border-white/[0.08] rounded-xl px-3 py-1.5 text-[11px]">
+                      <span class="text-zinc-300 num-ltr truncate">${escapeHtml(acc.sheba)}</span>
+                      <button onclick="copyText('${acc.sheba}', 'شماره شبا')" class="text-[10px] px-2 py-0.5 rounded bg-white/10 text-zinc-200 shrink-0">کپی شبا</button>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : `
+          <div class="obs-card p-8 text-center flex flex-col items-center gap-2.5">
+            <div class="text-xs font-bold text-white">هنوز کارت بانکی ثبت نکرده‌اید</div>
+            <button onclick="openAccountModal()" class="btn-emerald px-4 py-2 text-xs">+ افزودن اولین کارت</button>
+          </div>
+        `}
+      `;
+    }
+
+    function toggleCvv(id) {
+      if (revealedCvvIds.has(id)) revealedCvvIds.delete(id);
+      else revealedCvvIds.add(id);
+      renderCardsTab();
+    }
+
+    /* =========================================================================
+       12. TAB 4: INSTALLMENTS, DEBTS & GOALS
+       ========================================================================= */
+    function renderFinanceTab() {
+      const el = document.getElementById('tab-finance');
+      el.innerHTML = `
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/10">
+          <button onclick="financeSubTab='installments'; renderFinanceTab()" class="py-2 rounded-lg text-xs font-bold ${financeSubTab === 'installments' ? 'bg-white text-black' : 'text-zinc-400'}">اقساط</button>
+          <button onclick="financeSubTab='debts'; renderFinanceTab()" class="py-2 rounded-lg text-xs font-bold ${financeSubTab === 'debts' ? 'bg-white text-black' : 'text-zinc-400'}">بدهی/طلب</button>
+          <button onclick="financeSubTab='goals'; renderFinanceTab()" class="py-2 rounded-lg text-xs font-bold ${financeSubTab === 'goals' ? 'bg-white text-black' : 'text-zinc-400'}">اهداف</button>
+        </div>
+        ${financeSubTab === 'installments' ? renderInstallmentsSubTab() : ''}
+        ${financeSubTab === 'debts' ? renderDebtsSubTab() : ''}
+        ${financeSubTab === 'goals' ? renderGoalsSubTab() : ''}
+      `;
+    }
+
+    function renderInstallmentsSubTab() {
+      let sumTotal = 0, sumPaid = 0, sumRemaining = 0, sumInterest = 0, sumPrincipal = 0, sumMonthly = 0;
+      let activeCount = 0, doneCount = 0;
+
+      state.installments.forEach(i => {
+        const totalRepay = i.installmentAmount * i.totalCount;
+        const paidAmt = i.installmentAmount * i.paidCount;
+        const isDone = i.paidCount >= i.totalCount;
+        sumTotal += totalRepay;
+        sumPaid += paidAmt;
+        sumRemaining += Math.max(0, totalRepay - paidAmt);
+        sumPrincipal += Number(i.principal || 0);
+        sumInterest += i.principal > 0 ? Math.max(0, totalRepay - i.principal) : 0;
+        if (isDone) doneCount++;
+        else {
+          activeCount++;
+          sumMonthly += i.installmentAmount;
+        }
+      });
+
+      const overallPct = sumTotal > 0 ? Math.min(100, Math.round((sumPaid / sumTotal) * 100)) : 0;
+      const overallInterestPct = sumPrincipal > 0 ? Math.round((sumInterest / sumPrincipal) * 100) : 0;
+
+      return `
+        <div class="obs-card p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-bold text-white">خلاصه جامع اقساط</h3>
+              <p class="text-[10px] text-zinc-400 mt-0.5">${activeCount} قسط فعال${doneCount > 0 ? ` • ${doneCount} تسویه‌شده` : ''}</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="requestInstallmentNotifications()" class="btn-ghost px-2.5 py-1.5 text-[11px]">🔔 اعلان</button>
+              <button onclick="downloadAllInstallmentsIcs()" class="btn-ghost px-2.5 py-1.5 text-[11px]">📅 همه</button>
+              <button onclick="openInstallmentModal()" class="btn-emerald px-3 py-1.5 text-xs">+ قسط جدید</button>
+            </div>
+          </div>
+
+          <div class="bg-white/[0.03] border border-white/[0.07] rounded-xl p-3 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-zinc-400">تعهد پرداخت ماهانه فعال</span>
+              <span class="font-extrabold text-white num-ltr">${formatToman(sumMonthly)}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full rounded-full bg-emerald-400" style="width:${overallPct}%"></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-zinc-400">
+              <span>پیشرفت کل بازپرداخت</span>
+              <span class="num-ltr font-bold text-emerald-400">${overallPct}%</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-white/[0.03] rounded-xl p-2.5"><div class="text-[10px] text-zinc-400">کل بازپرداخت</div><div class="font-bold text-white num-ltr mt-0.5">${formatToman(sumTotal)}</div></div>
+            <div class="bg-white/[0.03] rounded-xl p-2.5"><div class="text-[10px] text-zinc-400">اصل وام‌ها</div><div class="font-bold text-zinc-200 num-ltr mt-0.5">${formatToman(sumPrincipal)}</div></div>
+            <div class="bg-white/[0.03] rounded-xl p-2.5"><div class="text-[10px] text-zinc-400">مجموع پرداخت‌شده</div><div class="font-bold text-emerald-400 num-ltr mt-0.5">${formatToman(sumPaid)}</div></div>
+            <div class="bg-white/[0.03] rounded-xl p-2.5"><div class="text-[10px] text-zinc-400">مجموع مانده</div><div class="font-bold text-rose-400 num-ltr mt-0.5">${formatToman(sumRemaining)}</div></div>
+          </div>
+
+          ${sumPrincipal > 0 ? `
+            <div class="bg-white/[0.025] border border-white/[0.07] rounded-xl px-3 py-2 flex items-center justify-between text-[11px]">
+              <span class="text-zinc-400">کل سود بازگردانده‌شده به بانک</span>
+              <span class="font-bold text-zinc-200 num-ltr">${formatToman(sumInterest)} (${overallInterestPct}%)</span>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="flex flex-col gap-3">
+          ${state.installments.length ? state.installments.map(i => {
+            const totalRepay = i.installmentAmount * i.totalCount;
+            const paidAmt = i.installmentAmount * i.paidCount;
+            const remAmt = Math.max(0, totalRepay - paidAmt);
+            const remCount = Math.max(0, i.totalCount - i.paidCount);
+            const interest = i.principal > 0 ? Math.max(0, totalRepay - i.principal) : 0;
+            const interestPct = i.principal > 0 ? Math.round((interest / i.principal) * 100) : 0;
+            const pct = Math.min(100, Math.round((i.paidCount / Math.max(1, i.totalCount)) * 100));
+            const isDone = i.paidCount >= i.totalCount;
+            const daysLeft = getInstallmentDaysLeft(i.dueDay);
+            const linkedAcc = getAccount(i.accountId);
+
+            return `
+              <div class="obs-card p-4 flex flex-col gap-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm font-bold text-white truncate">${escapeHtml(i.title)}</span>
+                      <span class="text-[10px] px-2 py-0.5 rounded-md font-bold ${isDone ? 'bg-emerald-500/15 text-emerald-400' : 'bg-white/10 text-zinc-300'}">${isDone ? 'تسویه‌شده' : `${remCount} مانده`}</span>
+                    </div>
+                    <div class="text-[11px] text-zinc-400 mt-0.5">${escapeHtml(i.bank || 'قسط')} • سررسید هر ماه: روز ${i.dueDay}${!isDone ? ` (${daysLeft === 0 ? 'امروز!' : `${daysLeft} روز مانده`})` : ''}</div>
+                  </div>
+                  <button onclick="openInstallmentModal('${i.id}')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/10 text-zinc-200 shrink-0">ویرایش</button>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between text-[10px] text-zinc-400">
+                    <span>پرداخت‌شده: ${i.paidCount} از ${i.totalCount} قسط</span>
+                    <span class="font-bold text-emerald-400 num-ltr">${pct}%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-emerald-400" style="width:${pct}%"></div></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 text-[11px]">
+                  <div class="bg-white/[0.025] rounded-lg p-2"><span class="text-zinc-500 block">مبلغ هر قسط</span><span class="font-bold text-white num-ltr">${formatToman(i.installmentAmount)}</span></div>
+                  <div class="bg-white/[0.025] rounded-lg p-2"><span class="text-zinc-500 block">کل بازپرداخت</span><span class="font-bold text-zinc-200 num-ltr">${formatToman(totalRepay)}</span></div>
+                  <div class="bg-white/[0.025] rounded-lg p-2"><span class="text-zinc-500 block">پرداخت‌شده تا الان</span><span class="font-bold text-emerald-400 num-ltr">${formatToman(paidAmt)}</span></div>
+                  <div class="bg-white/[0.025] rounded-lg p-2"><span class="text-zinc-500 block">مبلغ مانده</span><span class="font-bold text-rose-400 num-ltr">${formatToman(remAmt)}</span></div>
+                </div>
+
+                ${(i.principal > 0 || i.startDate || i.endDate || linkedAcc) ? `
+                  <div class="bg-white/[0.02] border border-white/[0.06] rounded-xl p-2.5 flex flex-col gap-1.5 text-[11px]">
+                    ${i.principal > 0 ? `
+                      <div class="flex items-center justify-between"><span class="text-zinc-400">اصل وام</span><span class="text-zinc-200 num-ltr font-medium">${formatToman(i.principal)}</span></div>
+                      <div class="flex items-center justify-between"><span class="text-zinc-400">سود بازگردانده‌شده</span><span class="text-white num-ltr font-bold">${formatToman(interest)} (${interestPct}%)</span></div>
+                    ` : ''}
+                    ${(i.startDate || i.endDate) ? `
+                      <div class="flex items-center justify-between"><span class="text-zinc-400">بازه زمانی</span><span class="text-zinc-300 flex items-center gap-1.5"><span class="num-ltr">${escapeHtml(i.startDate || '—')}</span><span class="text-zinc-500">تا</span><span class="num-ltr">${escapeHtml(i.endDate || '—')}</span></span></div>
+                    ` : ''}
+                    ${linkedAcc ? `
+                      <div class="flex items-center justify-between"><span class="text-zinc-400">حساب متصل</span><span class="text-zinc-300">${escapeHtml(linkedAcc.title)}</span></div>
+                    ` : ''}
+                  </div>
+                ` : ''}
+
+                <div class="flex gap-2">
+                  ${!isDone ? `<button onclick="openPayInstallmentModal('${i.id}')" class="btn-primary flex-1 py-2 text-xs">پرداخت ۱ قسط</button>` : ''}
+                  <button onclick="downloadInstallmentIcs('${i.id}')" class="btn-ghost px-3 py-2 text-xs">📅 تقویم</button>
+                </div>
+              </div>
+            `;
+          }).join('') : `<div class="obs-card p-8 text-center text-xs text-zinc-500">هنوز قسطی ثبت نشده است.</div>`}
+        </div>
+      `;
+    }
+
+    function downloadInstallmentIcs(id) {
+      const i = state.installments.find(x => x.id === id);
+      if (!i) return;
+      const now = new Date();
+      const dtStart = `${now.getFullYear()}${pad2(now.getMonth() + 1)}${pad2(Math.min(28, i.dueDay))}T090000`;
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DakhlOKharj//FA', 'BEGIN:VEVENT',
+        `SUMMARY:سررسید قسط ${i.title} (${formatToman(i.installmentAmount)})`,
+        `DESCRIPTION:بانک: ${i.bank || '-'}`, `DTSTART:${dtStart}`, 'RRULE:FREQ=MONTHLY',
+        'BEGIN:VALARM', 'TRIGGER:-PT12H', 'ACTION:DISPLAY', `DESCRIPTION:یادآور قسط ${i.title}`, 'END:VALARM',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      triggerDownload(new Blob([ics], { type: 'text/calendar;charset=utf-8' }), `ghest-${i.id}.ics`);
+      showToast('فایل یادآور تقویم (.ics) دانلود شد');
+    }
+
+    function downloadAllInstallmentsIcs() {
+      const activeInsts = state.installments.filter(i => i.paidCount < i.totalCount);
+      if (!activeInsts.length) {
+        showToast('قسط فعالی برای خروجی تقویم وجود ندارد', 'error');
+        return;
+      }
+      const now = new Date();
+      const events = activeInsts.map((i, idx) => {
+        const dtStart = `${now.getFullYear()}${pad2(now.getMonth() + 1)}${pad2(Math.min(28, i.dueDay))}T090000`;
+        return [
+          'BEGIN:VEVENT',
+          `UID:dakhl-inst-${i.id}-${idx}@dakhlokharj`,
+          `SUMMARY:سررسید قسط ${i.title} (${formatToman(i.installmentAmount)})`,
+          `DESCRIPTION:بانک: ${i.bank || '-'}`,
+          `DTSTART:${dtStart}`,
+          'RRULE:FREQ=MONTHLY',
+          'BEGIN:VALARM', 'TRIGGER:-PT12H', 'ACTION:DISPLAY', `DESCRIPTION:یادآور قسط ${i.title}`, 'END:VALARM',
+          'END:VEVENT'
+        ].join('\r\n');
+      });
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DakhlOKharj//FA', ...events, 'END:VCALENDAR'].join('\r\n');
+      triggerDownload(new Blob([ics], { type: 'text/calendar;charset=utf-8' }), `all-installments-${getTodayShamsi().replace(/\//g, '-')}.ics`);
+      showToast('فایل تقویم یک‌جای اقساط دانلود شد');
+    }
+
+    const NOTIF_LOG_KEY = 'dakhl_o_kharj_notif_log_v1';
+
+    async function requestInstallmentNotifications() {
+      if (!('Notification' in window)) {
+        showToast('مرورگر شما از اعلان پشتیبانی نمی‌کند', 'error');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        notifyDueInstallments(true);
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm === 'granted') {
+        showToast('اعلان‌های مرورگر فعال شد');
+        notifyDueInstallments(true);
+      } else {
+        showToast('دسترسی اعلان رد شد', 'error');
+      }
+    }
+
+    function notifyDueInstallments(forceShow = false) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      const due = state.installments
+        .filter(i => i.reminderEnabled && i.paidCount < i.totalCount)
+        .map(i => ({ ...i, daysLeft: getInstallmentDaysLeft(i.dueDay) }))
+        .filter(i => i.daysLeft <= 5);
+      if (!due.length) {
+        if (forceShow) showToast('قسط نزدیک به سررسیدی برای اعلان یافت نشد');
+        return;
+      }
+      let log = {};
+      try { log = JSON.parse(localStorage.getItem(NOTIF_LOG_KEY) || '{}'); } catch {}
+      const today = getTodayShamsi();
+      let sent = 0;
+      for (const inst of due) {
+        const key = `${today}_${inst.id}`;
+        if (!forceShow && log[key]) continue;
+        const body = inst.daysLeft === 0
+          ? `سررسید امروز: ${formatToman(inst.installmentAmount)}`
+          : `${inst.daysLeft} روز مانده • ${formatToman(inst.installmentAmount)}`;
+        try {
+          new Notification(`یادآور قسط: ${inst.title}`, { body, tag: `inst-${inst.id}` });
+          log[key] = true;
+          sent++;
+        } catch {}
+      }
+      localStorage.setItem(NOTIF_LOG_KEY, JSON.stringify(log));
+      if (forceShow && sent > 0) showToast(`${sent} اعلان یادآور قسط ارسال شد`);
+    }
+
+    function renderDebtsSubTab() {
+      const totalDebt = state.debts.filter(d => d.kind === 'debt').reduce((s, d) => s + Math.max(0, d.totalAmount - d.paidAmount), 0);
+      const totalRec = state.debts.filter(d => d.kind === 'receivable').reduce((s, d) => s + Math.max(0, d.totalAmount - d.paidAmount), 0);
+      return `
+        <div class="obs-card p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between"><h3 class="text-xs font-bold text-white">بدهی و طلب</h3><button onclick="openDebtModal()" class="btn-emerald px-3 py-1.5 text-xs">+ مورد جدید</button></div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-white/[0.03] rounded-xl p-2.5"><div class="text-[10px] text-zinc-400">بدهی</div><div class="font-bold text-rose-400 num-ltr mt-0.5">${formatToman(totalDebt)}</div></div>
+            <div class="bg-white/[0.03] rounded-xl p-2.5"><div class="text-[10px] text-zinc-400">طلب</div><div class="font-bold text-emerald-400 num-ltr mt-0.5">${formatToman(totalRec)}</div></div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          ${state.debts.length ? state.debts.map(d => {
+            const rem = Math.max(0, d.totalAmount - d.paidAmount);
+            const isRec = d.kind === 'receivable';
+            return `
+              <div class="obs-card p-4 flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${isRec ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${isRec ? 'طلب' : 'بدهی'}</span><span class="text-sm font-bold text-white">${escapeHtml(d.person)}</span></div>
+                  <button onclick="openDebtModal('${d.id}')" class="text-[11px] text-zinc-400">ویرایش</button>
+                </div>
+                <div class="flex justify-between text-xs"><span class="text-zinc-400">کل: <span class="num-ltr text-zinc-200">${formatToman(d.totalAmount)}</span></span><span class="text-zinc-400">مانده: <span class="num-ltr font-bold ${isRec ? 'text-emerald-400' : 'text-rose-400'}">${formatToman(rem)}</span></span></div>
+                ${rem > 0 ? `<button onclick="openSettleDebtModal('${d.id}')" class="btn-ghost w-full py-2 text-xs">ثبت تسویه</button>` : `<div class="text-[11px] text-emerald-400 text-center">تسویه کامل ✓</div>`}
+              </div>
+            `;
+          }).join('') : `<div class="obs-card p-8 text-center text-xs text-zinc-500">هنوز بدهی یا طلبی ثبت نشده است.</div>`}
+        </div>
+      `;
+    }
+
+    function renderGoalsSubTab() {
+      return `
+        <div class="flex items-center justify-between"><h3 class="text-sm font-bold text-white">اهداف مالی</h3><button onclick="openGoalModal()" class="btn-emerald px-3 py-1.5 text-xs">+ هدف جدید</button></div>
+        <div class="flex flex-col gap-2.5">
+          ${state.goals.length ? state.goals.map(g => {
+            const pct = g.targetAmount > 0 ? Math.min(100, Math.round((g.savedAmount / g.targetAmount) * 100)) : 0;
+            return `
+              <div class="obs-card p-4 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between"><span class="text-sm font-bold text-white">🎯 ${escapeHtml(g.title)}</span><button onclick="openGoalModal('${g.id}')" class="text-[11px] text-zinc-400">ویرایش</button></div>
+                <div class="flex justify-between text-xs"><span class="text-emerald-400 font-bold num-ltr">${formatToman(g.savedAmount)}</span><span class="text-zinc-400 num-ltr">هدف: ${formatToman(g.targetAmount)}</span></div>
+                <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-emerald-400" style="width:${pct}%"></div></div>
+                <div class="flex items-center justify-between"><span class="text-[11px] text-zinc-400">${pct}%</span><button onclick="openAddGoalSavingModal('${g.id}')" class="btn-ghost px-3 py-1 text-xs">+ واریز</button></div>
+              </div>
+            `;
+          }).join('') : `<div class="obs-card p-8 text-center text-xs text-zinc-500">هنوز هدف مالی تعریف نشده است.</div>`}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       13. TAB 5: REPORTS
+       ========================================================================= */
+    function setReportPeriod(period) { reportFilters.period = period; renderReportsTab(); }
+    function changeReportMonth(delta) {
+      let { jy, jm } = reportSelectedMonth;
+      jm += delta;
+      if (jm > 12) { jm = 1; jy += 1; }
+      if (jm < 1) { jm = 12; jy -= 1; }
+      reportSelectedMonth = { jy, jm };
+      reportFilters.period = '1m';
+      renderReportsTab();
+    }
+    function resetReportMonth() {
+      const { jy, jm } = getTodayShamsiParts();
+      reportSelectedMonth = { jy, jm };
+      reportFilters.period = '1m';
+      renderReportsTab();
+    }
+    function setReportMode(mode) { reportFilters.mode = mode; renderReportsTab(); }
+    function openCategoryInTransactions(catId, type = 'all') {
+      txFilters = { search: '', type, categoryId: catId, accountId: 'all', sort: 'newest' };
+      switchTab('transactions');
+    }
+
+    function renderReportsTab() {
+      const el = document.getElementById('tab-reports');
+      const { jy, jm, jd } = getTodayShamsiParts();
+      const todayKey = jy * 365 + jm * 30 + jd;
+
+      function shamsiToDayNum(dStr) {
+        const parts = normalizeDigits(dStr || '').split('/').map(x => parseInt(x, 10));
+        if (parts.length !== 3 || parts.some(isNaN)) return 0;
+        return parts[0] * 365 + parts[1] * 30 + parts[2];
+      }
+
+      const periodDaysMap = { '1w': 7, '1m': 30, '3m': 90, '6m': 180, '1y': 365 };
+      const isCurrentReportMonth = (reportSelectedMonth.jy === jy && reportSelectedMonth.jm === jm);
+      const reportMonthLabel = `${SHAMSI_MONTHS[reportSelectedMonth.jm - 1]} ${reportSelectedMonth.jy}`;
+      const reportMonthPrefix = `${reportSelectedMonth.jy}/${pad2(reportSelectedMonth.jm)}`;
+
+      const filteredTxs = state.transactions.filter(t => {
+        if (reportFilters.period === 'all') return true;
+        if (reportFilters.period === '1m') return (t.date || '').startsWith(reportMonthPrefix);
+        const limit = periodDaysMap[reportFilters.period];
+        if (!limit) return true;
+        const tDay = shamsiToDayNum(t.date);
+        if (!tDay) return true;
+        return (todayKey - tDay) <= limit && (todayKey - tDay) >= -2;
+      });
+
+      const expenses = filteredTxs.filter(t => t.type === 'expense');
+      const incomes = filteredTxs.filter(t => t.type === 'income');
+      const totalExp = expenses.reduce((s, t) => s + t.amount, 0);
+      const totalInc = incomes.reduce((s, t) => s + t.amount, 0);
+
+      const isExpMode = reportFilters.mode === 'expense';
+      const activeList = isExpMode ? expenses : incomes;
+      const activeTotal = isExpMode ? totalExp : totalInc;
+
+      const catMap = {}, catCountMap = {};
+      activeList.forEach(t => {
+        catMap[t.categoryId] = (catMap[t.categoryId] || 0) + t.amount;
+        catCountMap[t.categoryId] = (catCountMap[t.categoryId] || 0) + 1;
+      });
+      const sortedCats = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+
+      const shades = isExpMode
+        ? ['#FB7185', '#A78BFA', '#FBBF24', '#38BDF8', '#C084FC', '#34D399', '#94A3B8']
+        : ['#34D399', '#38BDF8', '#A78BFA', '#FBBF24', '#C084FC', '#FB7185', '#94A3B8'];
+
+      let cumulative = 0;
+      const radius = 56;
+      const circumference = 2 * Math.PI * radius;
+      const donutSlices = sortedCats.slice(0, 7).map(([catId, amt], idx) => {
+        const pct = activeTotal > 0 ? amt / activeTotal : 0;
+        const dash = pct * circumference;
+        const offset = -cumulative * circumference;
+        cumulative += pct;
+        return `<circle cx="75" cy="75" r="${radius}" fill="transparent" stroke="${shades[idx % shades.length]}" stroke-width="16" stroke-dasharray="${dash} ${circumference}" stroke-dashoffset="${offset}" transform="rotate(-90 75 75)" />`;
+      }).join('');
+
+      const monthStats = {};
+      state.transactions.forEach(t => {
+        const m = (t.date || '').slice(0, 7);
+        if (!m) return;
+        if (!monthStats[m]) monthStats[m] = { income: 0, expense: 0 };
+        monthStats[m][t.type] += t.amount;
+      });
+
+      const last6Months = [];
+      for (let i = 5; i >= 0; i--) {
+        let mIdx = jm - i, yVal = jy;
+        while (mIdx <= 0) { mIdx += 12; yVal -= 1; }
+        const key = `${yVal}/${pad2(mIdx)}`;
+        last6Months.push({ key, label: SHAMSI_MONTHS[mIdx - 1], income: monthStats[key]?.income || 0, expense: monthStats[key]?.expense || 0 });
+      }
+      const maxVal = Math.max(1, ...last6Months.map(m => Math.max(m.income, m.expense)));
+      const hasAny6MonthData = last6Months.some(m => m.income > 0 || m.expense > 0);
+      const donutTrack = currentTheme === 'light' ? 'rgba(17,24,39,0.08)' : 'rgba(255,255,255,0.07)';
+
+      const allCatCounts = {};
+      state.transactions.forEach(t => { allCatCounts[t.categoryId] = (allCatCounts[t.categoryId] || 0) + 1; });
+
+      const periodButtons = [
+        { id: '1w', label: '۱ هفته' }, { id: '1m', label: '۱ ماه' }, { id: '3m', label: '۳ ماه' },
+        { id: '6m', label: '۶ ماه' }, { id: '1y', label: '۱ سال' }, { id: 'all', label: 'همه' }
+      ];
+
+      let rList = filteredTxs.filter(t => {
+        if (reportFilters.type !== 'all' && t.type !== reportFilters.type) return false;
+        if (reportFilters.categoryId !== 'all' && t.categoryId !== reportFilters.categoryId) return false;
+        if (reportFilters.accountId !== 'all' && t.accountId !== reportFilters.accountId) return false;
+        if (reportFilters.search) {
+          const q = normalizeDigits(reportFilters.search).toLowerCase();
+          const cat = getCategory(t.categoryId);
+          const hay = normalizeDigits(`${t.title} ${t.note} ${cat.name} ${t.amount}`).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (reportFilters.sort === 'amount_desc') rList.sort((a, b) => b.amount - a.amount);
+      else if (reportFilters.sort === 'amount_asc') rList.sort((a, b) => a.amount - b.amount);
+      else if (reportFilters.sort === 'oldest') rList.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+      else rList.sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+
+      el.innerHTML = `
+        <div class="obs-card-subtle px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <button onclick="changeReportMonth(-1)" class="w-8 h-8 rounded-lg bg-white/10 text-zinc-200 text-sm font-bold flex items-center justify-center">‹</button>
+          <button onclick="resetReportMonth()" class="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-xs font-semibold text-white">
+            ${reportFilters.period === '1m' ? reportMonthLabel : `ماه: ${reportMonthLabel}`}
+            ${(!isCurrentReportMonth || reportFilters.period !== '1m') ? `<span class="text-[10px] text-emerald-400 font-normal"> (امروز)</span>` : ''}
+          </button>
+          <button onclick="changeReportMonth(1)" class="w-8 h-8 rounded-lg bg-white/10 text-zinc-200 text-sm font-bold flex items-center justify-center">›</button>
+        </div>
+
+        <div class="obs-card p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between"><h2 class="text-sm font-bold text-white">گزارش کلی</h2><span class="text-[10px] text-zinc-400">${filteredTxs.length} تراکنش</span></div>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/10">
+            ${periodButtons.map(p => `<button onclick="setReportPeriod('${p.id}')" class="py-1.5 rounded-lg text-[10px] font-bold ${reportFilters.period === p.id ? 'bg-white text-black' : 'text-zinc-400'}">${p.label}</button>`).join('')}
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div class="bg-white/[0.03] rounded-xl p-2.5"><div class="text-[10px] text-zinc-400">درآمد</div><div class="font-bold text-emerald-400 num-ltr mt-0.5 truncate">${formatToman(totalInc, false)}</div></div>
+            <div class="bg-white/[0.03] rounded-xl p-2.5"><div class="text-[10px] text-zinc-400">هزینه</div><div class="font-bold text-rose-400 num-ltr mt-0.5 truncate">${formatToman(totalExp, false)}</div></div>
+            <div class="bg-white/[0.03] rounded-xl p-2.5"><div class="text-[10px] text-zinc-400">تراز</div><div class="font-bold num-ltr mt-0.5 truncate ${(totalInc - totalExp) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${formatToman(totalInc - totalExp, false)}</div></div>
+          </div>
+        </div>
+
+        <div class="obs-card p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-bold text-white">سهم دسته‌بندی‌ها از ${isExpMode ? 'مخارج' : 'درآمدها'}</h3>
+            <div class="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-white/[0.05] border border-white/10">
+              <button onclick="setReportMode('expense')" class="px-2.5 py-1 rounded text-[10px] font-bold ${isExpMode ? 'bg-rose-500/25 text-rose-300' : 'text-zinc-400'}">مخارج</button>
+              <button onclick="setReportMode('income')" class="px-2.5 py-1 rounded text-[10px] font-bold ${!isExpMode ? 'bg-emerald-500/25 text-emerald-300' : 'text-zinc-400'}">درآمدها</button>
+            </div>
+          </div>
+          ${sortedCats.length ? `
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <div class="relative w-[140px] h-[140px] shrink-0">
+                <svg viewBox="0 0 150 150" class="w-full h-full">
+                  <circle cx="75" cy="75" r="${radius}" fill="transparent" stroke="${donutTrack}" stroke-width="16" />
+                  ${donutSlices}
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-3">
+                  <span class="text-[10px] text-zinc-400">جمع</span>
+                  <span class="text-xs font-extrabold text-white num-ltr mt-0.5 truncate max-w-full">${formatToman(activeTotal, false)}</span>
+                </div>
+              </div>
+              <div class="flex-1 w-full flex flex-col gap-2">
+                ${sortedCats.slice(0, 7).map(([catId, amt], idx) => {
+                  const cat = getCategory(catId);
+                  const pct = activeTotal > 0 ? Math.round((amt / activeTotal) * 100) : 0;
+                  const color = shades[idx % shades.length];
+                  return `
+                    <button onclick="openCategoryInTransactions('${catId}', '${isExpMode ? 'expense' : 'income'}')" class="w-full text-right bg-white/[0.025] border border-white/[0.07] rounded-xl p-2 flex flex-col gap-1">
+                      <div class="flex items-center justify-between gap-2 text-xs">
+                        <span class="flex items-center gap-1.5 min-w-0"><span class="w-2 h-2 rounded-full shrink-0" style="background:${color}"></span><span class="truncate text-zinc-200 font-medium">${cat.icon} ${escapeHtml(cat.name)}</span></span>
+                        <span class="shrink-0 num-ltr font-bold text-white">${pct}%</span>
+                      </div>
+                      <div class="w-full h-1 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%; background:${color}"></div></div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : `<div class="py-5 text-center text-xs text-zinc-400">داده‌ای در این بازه ثبت نشده است.</div>`}
+        </div>
+
+        <div class="obs-card p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-white">مقایسه درآمد و هزینه (۶ ماه اخیر)</h3>
+            <div class="flex items-center gap-3 text-[10px] text-zinc-400">
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-emerald-400"></span>درآمد</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-rose-400"></span>هزینه</span>
+            </div>
+          </div>
+          ${hasAny6MonthData ? `
+            <div class="grid grid-cols-6 gap-1.5 pt-2" dir="ltr">
+              ${last6Months.map(m => {
+                const incPct = m.income > 0 ? Math.max(6, Math.round((m.income / maxVal) * 100)) : 0;
+                const expPct = m.expense > 0 ? Math.max(6, Math.round((m.expense / maxVal) * 100)) : 0;
+                return `
+                  <div class="flex flex-col items-center gap-1 min-w-0">
+                    <div class="w-full h-32 flex items-end justify-center gap-1 border-b border-white/10">
+                      <div class="w-2.5 sm:w-3.5 rounded-t bg-emerald-400" style="height:${incPct}%"></div>
+                      <div class="w-2.5 sm:w-3.5 rounded-t bg-rose-400" style="height:${expPct}%"></div>
+                    </div>
+                    <span class="text-[10px] text-zinc-300 truncate w-full text-center" dir="rtl">${m.label}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `<div class="py-5 text-center text-xs text-zinc-400">با ثبت تراکنش‌ها، نمودار ۶ ماه اخیر نمایش داده می‌شود.</div>`}
+        </div>
+
+        <div class="obs-card p-4 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between"><h3 class="text-xs font-bold text-white">جستجو و فیلتر تراکنش‌های گزارش</h3><span class="text-[10px] text-zinc-400">${rList.length} مورد</span></div>
+          <input type="text" value="${escapeHtml(reportFilters.search)}" oninput="reportFilters.search=this.value; renderReportsTab()" placeholder="جستجو..." class="obs-input w-full px-3 py-2 text-xs" />
+          <div class="grid grid-cols-3 gap-2">
+            <select onchange="reportFilters.type=this.value; renderReportsTab()" class="obs-input px-2 py-2 text-[11px]">
+              <option value="all" ${reportFilters.type === 'all' ? 'selected' : ''}>همه</option>
+              <option value="expense" ${reportFilters.type === 'expense' ? 'selected' : ''}>هزینه</option>
+              <option value="income" ${reportFilters.type === 'income' ? 'selected' : ''}>درآمد</option>
+            </select>
+            <select onchange="reportFilters.categoryId=this.value; renderReportsTab()" class="obs-input px-2 py-2 text-[11px]">
+              <option value="all">دسته‌ها</option>
+              ${state.categories.map(c => `<option value="${c.id}" ${reportFilters.categoryId === c.id ? 'selected' : ''}>${c.icon} ${escapeHtml(c.name)}</option>`).join('')}
+            </select>
+            <select onchange="reportFilters.accountId=this.value; renderReportsTab()" class="obs-input px-2 py-2 text-[11px]">
+              <option value="all">حساب‌ها</option>
+              ${state.accounts.map(a => `<option value="${a.id}" ${reportFilters.accountId === a.id ? 'selected' : ''}>${escapeHtml(a.title)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="flex flex-col gap-2 max-h-72 overflow-y-auto pt-1">
+            ${rList.length ? rList.slice(0, 20).map(tx => renderTxRow(tx)).join('') : `<div class="py-4 text-center text-xs text-zinc-400">تراکنشی یافت نشد.</div>`}
+          </div>
+        </div>
+
+        <div class="obs-card p-4 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-white">مدیریت دسته‌بندی‌ها</h3>
+            <button onclick="openAddCategoryModal()" class="btn-ghost px-3 py-1 text-[11px]">+ دسته</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${state.categories.map(c => `
+              <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-xs text-zinc-200">
+                <button onclick="openCategoryInTransactions('${c.id}', 'all')" class="flex items-center gap-1">
+                  <span>${c.icon}</span><span>${escapeHtml(c.name)}</span>
+                  ${(allCatCounts[c.id] || 0) > 0 ? `<span class="text-[10px] text-zinc-400 num-ltr">(${allCatCounts[c.id]})</span>` : ''}
+                </button>
+                ${c.id !== 'cat_other' ? `<button onclick="deleteCategory('${c.id}')" class="text-zinc-500 hover:text-rose-400 mr-0.5">×</button>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       14. TAB 6: SETTINGS
+       ========================================================================= */
+    function renderSettingsTab() {
+      const el = document.getElementById('tab-settings');
+      const dockMode = state.settings?.dockMode || 'netlify-safe';
+      const baseUrl = (location.origin && location.origin !== 'null' && !location.protocol.startsWith('blob'))
+        ? `${location.origin}${location.pathname}` : 'https://YOUR-SITE.netlify.app/';
+      const macroUrl = `${baseUrl}?auto=1&sync=1&sms={sms_message}`;
+
+      el.innerHTML = `
+        <div class="obs-card p-4 flex flex-col gap-3">
+          <h3 class="text-sm font-bold text-white">ظاهر و تم</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="applyTheme('light'); renderAll()" class="p-3 rounded-xl border text-right ${currentTheme === 'light' ? 'border-[#7C6CF6] bg-[#EEF2FF]' : 'border-white/10 bg-white/[0.03]'}">
+              <div class="text-xs font-bold text-white">☀️ حالت روز مینیمال</div>
+            </button>
+            <button onclick="applyTheme('dark'); renderAll()" class="p-3 rounded-xl border text-right ${currentTheme === 'dark' ? 'border-violet-400/60 bg-violet-400/15' : 'border-white/10 bg-white/[0.03]'}">
+              <div class="text-xs font-bold text-white">🌙 حالت شب مینیمال</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="obs-card p-4 flex flex-col gap-2.5">
+          <h3 class="text-sm font-bold text-white">موقعیت منوی پایین</h3>
+          <label class="flex items-center justify-between bg-white/[0.03] border ${dockMode === 'netlify-safe' ? 'border-emerald-500/50' : 'border-white/10'} rounded-xl px-3 py-2 cursor-pointer text-xs"><span>ضدتداخل Netlify (پیش‌فرض)</span><input type="radio" name="dockMode" value="netlify-safe" ${dockMode === 'netlify-safe' ? 'checked' : ''} onchange="updateDockMode(this.value)" class="accent-emerald-500" /></label>
+          <label class="flex items-center justify-between bg-white/[0.03] border ${dockMode === 'above-logo' ? 'border-emerald-500/50' : 'border-white/10'} rounded-xl px-3 py-2 cursor-pointer text-xs"><span>بالای لوگو</span><input type="radio" name="dockMode" value="above-logo" ${dockMode === 'above-logo' ? 'checked' : ''} onchange="updateDockMode(this.value)" class="accent-emerald-500" /></label>
+          <label class="flex items-center justify-between bg-white/[0.03] border ${dockMode === 'center-pwa' ? 'border-emerald-500/50' : 'border-white/10'} rounded-xl px-3 py-2 cursor-pointer text-xs"><span>وسط PWA</span><input type="radio" name="dockMode" value="center-pwa" ${dockMode === 'center-pwa' ? 'checked' : ''} onchange="updateDockMode(this.value)" class="accent-emerald-500" /></label>
+          <div class="pt-1">
+            <div class="flex justify-between text-[11px] text-zinc-400 mb-1"><span>فاصله اضافه از پایین</span><span class="num-ltr">${state.settings.bottomNavOffset || 0}px</span></div>
+            <input type="range" min="0" max="48" step="2" value="${state.settings.bottomNavOffset || 0}" oninput="updateBottomNavOffset(this.value)" class="w-full accent-emerald-500" />
+          </div>
+        </div>
+
+        <div class="obs-card p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between"><h3 class="text-sm font-bold text-white">ثبت خودکار پیامک (MacroDroid)</h3><span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">بدون کلیک</span></div>
+          <div class="bg-black/60 border border-white/10 rounded-xl p-2 flex items-center justify-between gap-2">
+            <code class="text-[10px] text-zinc-300 num-ltr truncate">${escapeHtml(macroUrl)}</code>
+            <button onclick="copyText('${macroUrl}', 'لینک MacroDroid')" class="btn-ghost px-2.5 py-1 text-[11px] shrink-0">کپی</button>
+          </div>
+          <button onclick="runQuickZeroClickTest()" class="btn-emerald w-full py-2.5 text-xs">🧪 تست ثبت بدون کلیک</button>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            ${SAMPLE_SMS_LIST.map((s, idx) => `<button onclick="testSampleSms(${idx})" class="btn-ghost py-2 px-2 text-[11px]">${s.label}</button>`).join('')}
+          </div>
+        </div>
+
+        <div class="obs-card p-4 flex flex-col gap-2.5">
+          <h3 class="text-sm font-bold text-white">بکاپ و بازیابی JSON</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="exportJsonBackup()" class="btn-primary py-2.5 text-xs">خروجی فایل JSON</button>
+            <label class="btn-ghost py-2.5 text-xs text-center cursor-pointer block">بارگذاری فایل JSON<input type="file" accept=".json,application/json" onchange="handleJsonImportFile(event)" class="hidden" /></label>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="copyJsonBackup()" class="btn-ghost py-2.5 text-xs">کپی متن JSON</button>
+            <button onclick="openJsonPasteModal()" class="btn-emerald py-2.5 text-xs">چسباندن متن JSON</button>
+          </div>
+          <button onclick="exportCsvTransactions()" class="btn-ghost w-full py-2 text-xs">خروجی اکسل (CSV)</button>
+        </div>
+
+        <div class="obs-card p-4 flex items-center justify-between">
+          <div><h3 class="text-sm font-bold text-white">قفل رمزی ۴ رقمی</h3><p class="text-[11px] text-zinc-400">${state.settings.pinEnabled ? 'فعال' : 'خاموش'}</p></div>
+          <button onclick="openPinSetupModal()" class="btn-ghost px-3 py-2 text-xs">${state.settings.pinEnabled ? 'تغییر / خاموش' : 'فعال‌سازی'}</button>
+        </div>
+
+        <div class="obs-card p-4 flex flex-col gap-2.5">
+          <h3 class="text-sm font-bold text-white">فایل‌های PWA و لوگو</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="downloadManifestFile()" class="btn-ghost py-2 text-[11px]">manifest.json</button>
+            <button onclick="downloadSwFile()" class="btn-ghost py-2 text-[11px]">sw.js</button>
+            <button onclick="downloadCanvasIcon(192, false, 'icon-192.png')" class="btn-ghost py-2 text-[11px]">icon-192.png</button>
+            <button onclick="downloadCanvasIcon(512, false, 'icon-512.png')" class="btn-ghost py-2 text-[11px]">icon-512.png</button>
+          </div>
+        </div>
+
+        <div class="obs-card p-4 flex items-center justify-between">
+          <div><div class="text-xs font-bold text-rose-400">پاک‌سازی کامل داده‌ها</div><div class="text-[10px] text-zinc-500">بازگشت به حالت خام</div></div>
+          <button onclick="openClearDataModal()" class="px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-bold">پاک کردن</button>
+        </div>
+      `;
+    }
+
+    function updateDockMode(mode) { state.settings.dockMode = mode; saveState(); applyDockSettings(); renderSettingsTab(); }
+    function updateBottomNavOffset(val) { state.settings.bottomNavOffset = Number(val); saveState(); applyDockSettings(); renderSettingsTab(); }
+    function testSampleSms(idx) { const s = SAMPLE_SMS_LIST[idx]; if (s) processIncomingSmsAuto(s.text, true, true); }
+    function runQuickZeroClickTest() { testSampleSms(Math.floor(Math.random() * SAMPLE_SMS_LIST.length)); }
+
+    /* =========================================================================
+       15. MODALS
+       ========================================================================= */
+    function openTxModal(txId = null, prefill = null) {
+      const tx = txId ? state.transactions.find(t => t.id === txId) : null;
+      const type = prefill?.type || tx?.type || 'expense';
+      const amount = prefill?.amount || tx?.amount || '';
+      const title = prefill?.title || tx?.title || '';
+      const categoryId = prefill?.categoryId || tx?.categoryId || (type === 'income' ? 'cat_salary' : 'cat_food');
+      const accountId = prefill?.accountId || tx?.accountId || (state.accounts[0]?.id || '');
+      const date = prefill?.date || tx?.date || getTodayShamsi();
+      const time = prefill?.time || tx?.time || getCurrentTimeStr();
+      const note = prefill?.note || tx?.note || '';
+
+      openModal(`
+        <div class="flex items-center justify-between mb-4"><h3 class="text-sm font-bold text-white">${tx ? 'ویرایش تراکنش' : 'ثبت تراکنش جدید'}</h3><button onclick="closeModal()" class="text-zinc-400 text-lg px-2">×</button></div>
+        <form onsubmit="saveTxForm(event, '${txId || ''}')" class="flex flex-col gap-3">
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer"><input type="radio" name="txType" value="expense" ${type === 'expense' ? 'checked' : ''} class="peer hidden" /><div class="py-2 text-center rounded-xl border border-white/10 text-xs font-bold text-zinc-400 peer-checked:bg-rose-500/20 peer-checked:border-rose-500/40 peer-checked:text-rose-400">هزینه</div></label>
+            <label class="cursor-pointer"><input type="radio" name="txType" value="income" ${type === 'income' ? 'checked' : ''} class="peer hidden" /><div class="py-2 text-center rounded-xl border border-white/10 text-xs font-bold text-zinc-400 peer-checked:bg-emerald-500/20 peer-checked:border-emerald-500/40 peer-checked:text-emerald-400">درآمد</div></label>
+          </div>
+          <input id="tx-amount" type="text" inputmode="numeric" required value="${amount ? Number(amount).toLocaleString('en-US') : ''}" oninput="formatNumberInput(this)" placeholder="مبلغ به تومان" class="obs-input w-full px-3.5 py-2.5 text-sm font-bold num-ltr" />
+          <input id="tx-title" type="text" required value="${escapeHtml(title)}" placeholder="عنوان تراکنش" class="obs-input w-full px-3.5 py-2.5 text-xs" />
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between px-0.5">
+              <span class="text-[11px] font-bold text-zinc-400">دسته‌بندی</span>
+              <span class="text-[10px] text-zinc-500">لمس کنید</span>
+            </div>
+            <div class="cat-picker-grid">
+              ${state.categories.map(c => `
+                <label class="min-w-0">
+                  <input type="radio" name="txCat" value="${c.id}" ${c.id === categoryId ? 'checked' : ''} class="sr-only" />
+                  <div class="cat-tile" title="${escapeHtml(c.name)}">
+                    <span class="cat-tile-icon">${c.icon}</span>
+                    <span class="cat-tile-name">${escapeHtml(c.name)}</span>
+                  </div>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+          <select id="tx-acc" class="obs-input w-full px-3 py-2.5 text-xs"><option value="">نقدی</option>${state.accounts.map(a => `<option value="${a.id}" ${a.id === accountId ? 'selected' : ''}>${escapeHtml(a.title)}</option>`).join('')}</select>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="tx-date" type="text" value="${escapeHtml(date)}" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+            <input id="tx-time" type="text" value="${escapeHtml(time)}" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+          </div>
+          <input id="tx-note" type="text" value="${escapeHtml(note)}" placeholder="توضیحات (اختیاری)" class="obs-input w-full px-3.5 py-2 text-xs" />
+          <div class="flex gap-2 pt-1">
+            <button type="submit" class="btn-emerald flex-1 py-2.5 text-xs">${tx ? 'ذخیره تغییرات' : 'ثبت تراکنش'}</button>
+            ${tx ? `<button type="button" onclick="deleteTx('${tx.id}')" class="px-4 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-bold">حذف</button>` : ''}
+          </div>
+        </form>
+      `);
+    }
+
+    function saveTxForm(e, txId) {
+      e.preventDefault();
+      const type = document.querySelector('input[name="txType"]:checked').value;
+      const amount = Math.abs(parseFormattedNumber(document.getElementById('tx-amount').value));
+      const title = document.getElementById('tx-title').value.trim();
+      const categoryId = document.querySelector('input[name="txCat"]:checked')?.value || 'cat_other';
+      const accountId = document.getElementById('tx-acc').value;
+      const date = normalizeDigits(document.getElementById('tx-date').value.trim()) || getTodayShamsi();
+      const time = normalizeDigits(document.getElementById('tx-time').value.trim()) || getCurrentTimeStr();
+      const note = document.getElementById('tx-note').value.trim();
+      if (!amount || !title) return;
+
+      if (txId) {
+        const old = state.transactions.find(t => t.id === txId);
+        if (old) {
+          const oldAcc = getAccount(old.accountId);
+          if (oldAcc) oldAcc.balance -= (old.type === 'income' ? old.amount : -old.amount);
+          Object.assign(old, { type, amount, title, categoryId, accountId, date, time, note });
+          const newAcc = getAccount(accountId);
+          if (newAcc) newAcc.balance += (type === 'income' ? amount : -amount);
+        }
+      } else {
+        state.transactions.unshift({ id: uid('tx'), type, amount, title, categoryId, accountId, date, time, note });
+        const acc = getAccount(accountId);
+        if (acc) acc.balance += (type === 'income' ? amount : -amount);
+      }
+      saveState(); closeModal(); renderAll(); showToast(txId ? 'ویرایش شد' : 'ثبت شد');
+    }
+
+    function deleteTx(txId) {
+      const tx = state.transactions.find(t => t.id === txId);
+      if (tx) {
+        const acc = getAccount(tx.accountId);
+        if (acc) acc.balance -= (tx.type === 'income' ? tx.amount : -tx.amount);
+        state.transactions = state.transactions.filter(t => t.id !== txId);
+        saveState();
+      }
+      closeModal(); renderAll(); showToast('حذف شد');
+    }
+
+    function openSmsPasteModal(initialText = '') {
+      openModal(`
+        <div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold text-white">📋 تحلیلگر پیامک بانکی</h3><button onclick="closeModal()" class="text-zinc-400 text-lg px-2">×</button></div>
+        <textarea id="sms-paste-input" rows="5" placeholder="متن پیامک بانکی را اینجا Paste کنید..." oninput="previewParsedSms()" class="obs-input w-full p-3 text-xs leading-relaxed mb-3">${escapeHtml(initialText)}</textarea>
+        <div id="sms-preview-box" class="mb-3"></div>
+        <div class="flex gap-2">
+          <button onclick="confirmParsedSms(true)" class="btn-emerald flex-1 py-2.5 text-xs">ثبت + همگام‌سازی موجودی</button>
+          <button onclick="confirmParsedSms(false)" class="btn-ghost px-3 py-2.5 text-xs">ویرایش</button>
+        </div>
+      `);
+      if (initialText) previewParsedSms();
+    }
+
+    function previewParsedSms() {
+      const text = document.getElementById('sms-paste-input').value;
+      const box = document.getElementById('sms-preview-box');
+      const parsed = parseIranianBankSms(text);
+      if (!parsed) { box.innerHTML = text.trim() ? `<div class="text-[11px] text-rose-400 p-2">الگوی مبلغ تشخیص داده نشد.</div>` : ''; return; }
+      const isInc = parsed.type === 'income';
+      box.innerHTML = `
+        <div class="bg-white/[0.04] border border-white/10 rounded-xl p-3 flex flex-col gap-1 text-xs">
+          <div class="flex items-center justify-between"><span class="font-bold text-white">${escapeHtml(parsed.bank)}</span><span class="px-2 py-0.5 rounded text-[10px] font-bold ${isInc ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${isInc ? 'واریز +' : 'برداشت -'}</span></div>
+          <div class="text-base font-extrabold num-ltr ${isInc ? 'text-emerald-400' : 'text-rose-400'}">${isInc ? '+' : '-'}${formatToman(parsed.amountToman)}</div>
+          ${parsed.balanceToman !== null ? `<div class="text-[11px] text-zinc-400">مانده: <span class="text-zinc-200 num-ltr">${formatToman(parsed.balanceToman)}</span></div>` : ''}
+        </div>
+      `;
+    }
+
+    function confirmParsedSms(directSave) {
+      const text = document.getElementById('sms-paste-input').value;
+      const parsed = parseIranianBankSms(text);
+      if (!parsed) { showToast('پیامک معتبر نیست', 'error'); return; }
+      if (directSave) { closeModal(); processIncomingSmsAuto(text, true, true); }
+      else openTxModal(null, { type: parsed.type, amount: parsed.amountToman, title: parsed.title, accountId: parsed.matchedAccountId, date: parsed.date, time: parsed.time, note: `پیامک ${parsed.bank}` });
+    }
+
+    function openAccountModal(accId = null) {
+      const acc = accId ? getAccount(accId) : null;
+      openModal(`
+        <div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold text-white">${acc ? 'ویرایش کارت' : 'افزودن کارت'}</h3><button onclick="closeModal()" class="text-zinc-400 text-lg px-2">×</button></div>
+        <form onsubmit="saveAccountForm(event, '${accId || ''}')" class="flex flex-col gap-2.5">
+          <input id="acc-card" type="text" maxlength="19" value="${escapeHtml(acc?.cardNumber || '')}" oninput="autoFillBankFromCard(this.value)" placeholder="شماره کارت ۱۶ رقمی" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="acc-bank" type="text" required value="${escapeHtml(acc?.bankName || '')}" placeholder="نام بانک" class="obs-input w-full px-3 py-2 text-xs" />
+            <input id="acc-title" type="text" required value="${escapeHtml(acc?.title || '')}" placeholder="عنوان حساب" class="obs-input w-full px-3 py-2 text-xs" />
+          </div>
+          <input id="acc-balance" type="text" inputmode="numeric" required value="${(acc?.balance ?? 0).toLocaleString('en-US')}" oninput="formatNumberInput(this)" placeholder="موجودی (تومان)" class="obs-input w-full px-3 py-2 text-xs num-ltr font-bold" />
+          <input id="acc-sheba" type="text" value="${escapeHtml(acc?.sheba || '')}" placeholder="شماره شبا (IR...)" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="acc-number" type="text" value="${escapeHtml(acc?.accountNumber || '')}" placeholder="شماره حساب" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+            <input id="acc-holder" type="text" value="${escapeHtml(acc?.holderName || '')}" placeholder="نام دارنده" class="obs-input w-full px-3 py-2 text-xs" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="acc-exp" type="text" value="${escapeHtml(acc?.expiry || '')}" placeholder="انقضا (08/07)" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+            <input id="acc-cvv" type="text" maxlength="4" value="${escapeHtml(acc?.cvv2 || '')}" placeholder="CVV2" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+          </div>
+          <input id="acc-note" type="text" value="${escapeHtml(acc?.note || '')}" placeholder="یادداشت (اختیاری)" class="obs-input w-full px-3 py-2 text-xs" />
+          <div class="flex gap-2 pt-1">
+            <button type="submit" class="btn-emerald flex-1 py-2.5 text-xs">ذخیره</button>
+            ${acc ? `<button type="button" onclick="deleteAccount('${acc.id}')" class="px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-bold">حذف</button>` : ''}
+          </div>
+        </form>
+      `);
+    }
+
+    function autoFillBankFromCard(val) {
+      const detected = detectBankFromCard(val);
+      const bankInput = document.getElementById('acc-bank');
+      if (detected && bankInput && !bankInput.value.trim()) bankInput.value = detected;
+    }
+
+    function saveAccountForm(e, accId) {
+      e.preventDefault();
+      const data = {
+        bankName: document.getElementById('acc-bank').value.trim(),
+        title: document.getElementById('acc-title').value.trim(),
+        balance: parseFormattedNumber(document.getElementById('acc-balance').value),
+        cardNumber: normalizeDigits(document.getElementById('acc-card').value).replace(/\D/g, ''),
+        sheba: normalizeDigits(document.getElementById('acc-sheba').value).trim(),
+        accountNumber: normalizeDigits(document.getElementById('acc-number').value).trim(),
+        holderName: document.getElementById('acc-holder').value.trim(),
+        expiry: normalizeDigits(document.getElementById('acc-exp').value).trim(),
+        cvv2: normalizeDigits(document.getElementById('acc-cvv').value).trim(),
+        note: document.getElementById('acc-note').value.trim()
+      };
+      if (accId) { const acc = getAccount(accId); if (acc) Object.assign(acc, data); }
+      else state.accounts.push({ id: uid('acc'), ...data });
+      saveState(); closeModal(); renderAll(); showToast('کارت ذخیره شد');
+    }
+
+    function deleteAccount(id) { state.accounts = state.accounts.filter(a => a.id !== id); saveState(); closeModal(); renderAll(); }
+
+    function openTransferModal() {
+      openModal(`
+        <div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold text-white">انتقال بین کارت‌ها</h3><button onclick="closeModal()" class="text-zinc-400 text-lg px-2">×</button></div>
+        <form onsubmit="submitTransfer(event)" class="flex flex-col gap-3">
+          <select id="tr-from" class="obs-input w-full px-3 py-2 text-xs">${state.accounts.map(a => `<option value="${a.id}">از: ${escapeHtml(a.title)} (${formatToman(a.balance)})</option>`).join('')}</select>
+          <select id="tr-to" class="obs-input w-full px-3 py-2 text-xs">${state.accounts.map((a, idx) => `<option value="${a.id}" ${idx === 1 ? 'selected' : ''}>به: ${escapeHtml(a.title)} (${formatToman(a.balance)})</option>`).join('')}</select>
+          <input id="tr-amount" type="text" inputmode="numeric" required oninput="formatNumberInput(this)" placeholder="مبلغ انتقال (تومان)" class="obs-input w-full px-3 py-2.5 text-sm font-bold num-ltr" />
+          <input id="tr-fee" type="text" inputmode="numeric" value="0" oninput="formatNumberInput(this)" placeholder="کارمزد (تومان)" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+          <button type="submit" class="btn-emerald w-full py-2.5 text-xs">انجام انتقال</button>
+        </form>
+      `);
+    }
+
+    function submitTransfer(e) {
+      e.preventDefault();
+      const fromId = document.getElementById('tr-from').value;
+      const toId = document.getElementById('tr-to').value;
+      const amount = Math.abs(parseFormattedNumber(document.getElementById('tr-amount').value));
+      const fee = Math.abs(parseFormattedNumber(document.getElementById('tr-fee').value));
+      if (fromId === toId) { showToast('مبدا و مقصد یکی است', 'error'); return; }
+      const fromAcc = getAccount(fromId), toAcc = getAccount(toId);
+      if (fromAcc && toAcc) {
+        fromAcc.balance -= (amount + fee);
+        toAcc.balance += amount;
+        if (fee > 0) state.transactions.unshift({ id: uid('tx'), type: 'expense', amount: fee, title: `کارمزد انتقال`, categoryId: 'cat_other', accountId: fromId, date: getTodayShamsi(), time: getCurrentTimeStr(), note: '' });
+        saveState(); closeModal(); renderAll(); showToast('انتقال انجام شد');
+      }
+    }
+
+    function openInstallmentModal(id = null) {
+      const i = id ? state.installments.find(x => x.id === id) : null;
+      openModal(`
+        <div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold text-white">${i ? 'ویرایش قسط' : 'قسط جدید'}</h3><button onclick="closeModal()" class="text-zinc-400 text-lg px-2">×</button></div>
+        <form onsubmit="saveInstallmentForm(event, '${id || ''}')" class="flex flex-col gap-2.5">
+          <div class="grid grid-cols-2 gap-2">
+            <input id="inst-title" type="text" required value="${escapeHtml(i?.title || '')}" placeholder="عنوان قسط" class="obs-input w-full px-3 py-2 text-xs" />
+            <input id="inst-bank" type="text" value="${escapeHtml(i?.bank || '')}" placeholder="بانک" class="obs-input w-full px-3 py-2 text-xs" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="inst-principal" type="text" inputmode="numeric" value="${(i?.principal || 0).toLocaleString('en-US')}" oninput="formatNumberInput(this)" placeholder="اصل وام" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+            <input id="inst-amount" type="text" inputmode="numeric" required value="${i?.installmentAmount ? Number(i.installmentAmount).toLocaleString('en-US') : ''}" oninput="formatNumberInput(this)" placeholder="مبلغ هر قسط" class="obs-input w-full px-3 py-2 text-xs num-ltr font-bold" />
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <input id="inst-total" type="number" required min="1" value="${i?.totalCount || 12}" placeholder="تعداد" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+            <input id="inst-paid" type="number" required min="0" value="${i?.paidCount || 0}" placeholder="پرداخت‌شده" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+            <input id="inst-due" type="number" required min="1" max="31" value="${i?.dueDay || 1}" placeholder="روز سررسید" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+          </div>
+          <select id="inst-acc" class="obs-input w-full px-3 py-2 text-xs"><option value="">حساب متصل (اختیاری)</option>${state.accounts.map(a => `<option value="${a.id}" ${i?.accountId === a.id ? 'selected' : ''}>${escapeHtml(a.title)}</option>`).join('')}</select>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="inst-start" type="text" value="${escapeHtml(i?.startDate || '')}" placeholder="شروع (اختیاری)" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+            <input id="inst-end" type="text" value="${escapeHtml(i?.endDate || '')}" placeholder="پایان (اختیاری)" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+          </div>
+          <label class="flex items-center justify-between bg-white/[0.03] border border-white/10 rounded-xl px-3 py-2 text-xs"><span>فعال‌سازی یادآور قسط</span><input id="inst-rem" type="checkbox" ${i ? (i.reminderEnabled ? 'checked' : '') : 'checked'} class="w-4 h-4 accent-emerald-500" /></label>
+          <div class="flex gap-2 pt-1">
+            <button type="submit" class="btn-emerald flex-1 py-2.5 text-xs">ذخیره</button>
+            ${i ? `<button type="button" onclick="deleteInstallment('${i.id}')" class="px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-bold">حذف</button>` : ''}
+          </div>
+        </form>
+      `);
+    }
+
+    function saveInstallmentForm(e, id) {
+      e.preventDefault();
+      const data = {
+        title: document.getElementById('inst-title').value.trim(),
+        bank: document.getElementById('inst-bank').value.trim(),
+        principal: Math.max(0, parseFormattedNumber(document.getElementById('inst-principal').value)),
+        installmentAmount: Math.max(1, parseFormattedNumber(document.getElementById('inst-amount').value)),
+        totalCount: Math.max(1, Math.round(Number(document.getElementById('inst-total').value) || 1)),
+        paidCount: Math.max(0, Math.round(Number(document.getElementById('inst-paid').value) || 0)),
+        dueDay: Math.min(31, Math.max(1, Math.round(Number(document.getElementById('inst-due').value) || 1))),
+        accountId: document.getElementById('inst-acc').value,
+        startDate: normalizeDigits(document.getElementById('inst-start').value.trim()),
+        endDate: normalizeDigits(document.getElementById('inst-end').value.trim()),
+        reminderEnabled: document.getElementById('inst-rem').checked
+      };
+      if (id) { const inst = state.installments.find(x => x.id === id); if (inst) Object.assign(inst, data); }
+      else state.installments.push({ id: uid('inst'), ...data });
+      saveState(); closeModal(); renderAll(); showToast('قسط ذخیره شد');
+    }
+
+    function deleteInstallment(id) { state.installments = state.installments.filter(x => x.id !== id); saveState(); closeModal(); renderAll(); }
+
+    function openPayInstallmentModal(id) {
+      const inst = state.installments.find(x => x.id === id);
+      if (!inst) return;
+      openModal(`
+        <h3 class="text-sm font-bold text-white mb-2">پرداخت قسط «${escapeHtml(inst.title)}»</h3>
+        <select id="pay-inst-acc" class="obs-input w-full px-3 py-2.5 text-xs mb-3"><option value="">بدون کسر از حساب</option>${state.accounts.map(a => `<option value="${a.id}" ${inst.accountId === a.id ? 'selected' : ''}>${escapeHtml(a.title)} (${formatToman(a.balance)})</option>`).join('')}</select>
+        <div class="flex gap-2">
+          <button onclick="confirmPayInstallment('${inst.id}')" class="btn-emerald flex-1 py-2.5 text-xs">تأیید</button>
+          <button onclick="closeModal()" class="btn-ghost px-4 py-2.5 text-xs">انصراف</button>
+        </div>
+      `);
+    }
+
+    function confirmPayInstallment(id) {
+      const inst = state.installments.find(x => x.id === id);
+      const accId = document.getElementById('pay-inst-acc').value;
+      if (!inst) return;
+      inst.paidCount = Math.min(inst.totalCount, inst.paidCount + 1);
+      const acc = getAccount(accId);
+      if (acc) acc.balance -= inst.installmentAmount;
+      state.transactions.unshift({ id: uid('tx'), type: 'expense', amount: inst.installmentAmount, title: `پرداخت قسط (${inst.title})`, categoryId: 'cat_installment', accountId: accId, date: getTodayShamsi(), time: getCurrentTimeStr(), note: inst.bank || '' });
+      saveState(); closeModal(); renderAll(); showToast('قسط پرداخت شد');
+    }
+
+    function openDebtModal(id = null) {
+      const d = id ? state.debts.find(x => x.id === id) : null;
+      openModal(`
+        <div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold text-white">${d ? 'ویرایش بدهی/طلب' : 'بدهی یا طلب جدید'}</h3><button onclick="closeModal()" class="text-zinc-400 text-lg px-2">×</button></div>
+        <form onsubmit="saveDebtForm(event, '${id || ''}')" class="flex flex-col gap-3">
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer"><input type="radio" name="debtKind" value="debt" ${(!d || d.kind === 'debt') ? 'checked' : ''} class="peer hidden" /><div class="py-2 text-center rounded-xl border border-white/10 text-xs font-bold text-zinc-400 peer-checked:bg-rose-500/20 peer-checked:text-rose-400">بدهی</div></label>
+            <label class="cursor-pointer"><input type="radio" name="debtKind" value="receivable" ${d?.kind === 'receivable' ? 'checked' : ''} class="peer hidden" /><div class="py-2 text-center rounded-xl border border-white/10 text-xs font-bold text-zinc-400 peer-checked:bg-emerald-500/20 peer-checked:text-emerald-400">طلب</div></label>
+          </div>
+          <input id="debt-person" type="text" required value="${escapeHtml(d?.person || '')}" placeholder="نام شخص" class="obs-input w-full px-3 py-2 text-xs" />
+          <input id="debt-total" type="text" inputmode="numeric" required value="${d?.totalAmount ? Number(d.totalAmount).toLocaleString('en-US') : ''}" oninput="formatNumberInput(this)" placeholder="مبلغ کل (تومان)" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+          <input id="debt-due" type="text" value="${escapeHtml(d?.dueDate || '')}" placeholder="سررسید (اختیاری)" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+          <div class="flex gap-2">
+            <button type="submit" class="btn-emerald flex-1 py-2.5 text-xs">ذخیره</button>
+            ${d ? `<button type="button" onclick="deleteDebt('${d.id}')" class="px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-bold">حذف</button>` : ''}
+          </div>
+        </form>
+      `);
+    }
+
+    function saveDebtForm(e, id) {
+      e.preventDefault();
+      const data = { kind: document.querySelector('input[name="debtKind"]:checked').value, person: document.getElementById('debt-person').value.trim(), totalAmount: Math.max(1, parseFormattedNumber(document.getElementById('debt-total').value)), dueDate: normalizeDigits(document.getElementById('debt-due').value.trim()) };
+      if (id) { const d = state.debts.find(x => x.id === id); if (d) Object.assign(d, data); }
+      else state.debts.push({ id: uid('debt'), paidAmount: 0, ...data });
+      saveState(); closeModal(); renderAll();
+    }
+    function deleteDebt(id) { state.debts = state.debts.filter(x => x.id !== id); saveState(); closeModal(); renderAll(); }
+    function openSettleDebtModal(id) {
+      const d = state.debts.find(x => x.id === id); if (!d) return;
+      openModal(`<h3 class="text-sm font-bold text-white mb-3">تسویه ${escapeHtml(d.person)}</h3><input id="settle-amt" type="text" inputmode="numeric" value="${Math.max(0, d.totalAmount - d.paidAmount).toLocaleString('en-US')}" oninput="formatNumberInput(this)" class="obs-input w-full px-3 py-2.5 text-sm font-bold num-ltr mb-3" /><div class="flex gap-2"><button onclick="confirmSettleDebt('${d.id}')" class="btn-emerald flex-1 py-2.5 text-xs">ثبت</button><button onclick="closeModal()" class="btn-ghost px-4 py-2.5 text-xs">انصراف</button></div>`);
+    }
+    function confirmSettleDebt(id) {
+      const d = state.debts.find(x => x.id === id);
+      const amt = Math.max(0, parseFormattedNumber(document.getElementById('settle-amt').value));
+      if (d && amt > 0) { d.paidAmount = Math.min(d.totalAmount, d.paidAmount + amt); saveState(); closeModal(); renderAll(); showToast('تسویه ثبت شد'); }
+    }
+
+    function openGoalModal(id = null) {
+      const g = id ? state.goals.find(x => x.id === id) : null;
+      openModal(`
+        <div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold text-white">${g ? 'ویرایش هدف' : 'هدف جدید'}</h3><button onclick="closeModal()" class="text-zinc-400 text-lg px-2">×</button></div>
+        <form onsubmit="saveGoalForm(event, '${id || ''}')" class="flex flex-col gap-3">
+          <input id="goal-title" type="text" required value="${escapeHtml(g?.title || '')}" placeholder="عنوان هدف" class="obs-input w-full px-3 py-2 text-xs" />
+          <input id="goal-target" type="text" inputmode="numeric" required value="${g?.targetAmount ? Number(g.targetAmount).toLocaleString('en-US') : ''}" oninput="formatNumberInput(this)" placeholder="مبلغ هدف (تومان)" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+          <input id="goal-saved" type="text" inputmode="numeric" value="${(g?.savedAmount || 0).toLocaleString('en-US')}" oninput="formatNumberInput(this)" placeholder="پس‌انداز فعلی" class="obs-input w-full px-3 py-2 text-xs num-ltr" />
+          <div class="flex gap-2">
+            <button type="submit" class="btn-emerald flex-1 py-2.5 text-xs">ذخیره</button>
+            ${g ? `<button type="button" onclick="deleteGoal('${g.id}')" class="px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-bold">حذف</button>` : ''}
+          </div>
+        </form>
+      `);
+    }
+    function saveGoalForm(e, id) {
+      e.preventDefault();
+      const data = { title: document.getElementById('goal-title').value.trim(), targetAmount: Math.max(1, parseFormattedNumber(document.getElementById('goal-target').value)), savedAmount: Math.max(0, parseFormattedNumber(document.getElementById('goal-saved').value)) };
+      if (id) { const g = state.goals.find(x => x.id === id); if (g) Object.assign(g, data); }
+      else state.goals.push({ id: uid('goal'), ...data });
+      saveState(); closeModal(); renderAll();
+    }
+    function deleteGoal(id) { state.goals = state.goals.filter(x => x.id !== id); saveState(); closeModal(); renderAll(); }
+    function openAddGoalSavingModal(id) {
+      const g = state.goals.find(x => x.id === id); if (!g) return;
+      openModal(`<h3 class="text-sm font-bold text-white mb-3">واریز به «${escapeHtml(g.title)}»</h3><input id="goal-add-amt" type="text" inputmode="numeric" oninput="formatNumberInput(this)" placeholder="مبلغ به تومان" class="obs-input w-full px-3 py-2.5 text-sm font-bold num-ltr mb-3" /><div class="flex gap-2"><button onclick="confirmAddGoalSaving('${g.id}')" class="btn-emerald flex-1 py-2.5 text-xs">افزودن</button><button onclick="closeModal()" class="btn-ghost px-4 py-2.5 text-xs">انصراف</button></div>`);
+    }
+    function confirmAddGoalSaving(id) {
+      const g = state.goals.find(x => x.id === id);
+      const amt = Math.max(0, parseFormattedNumber(document.getElementById('goal-add-amt').value));
+      if (g && amt > 0) { g.savedAmount += amt; saveState(); closeModal(); renderAll(); showToast('پس‌انداز اضافه شد'); }
+    }
+
+    /* =========================================================================
+       16. BACKUP, CSV, CATEGORIES & PIN
+       ========================================================================= */
+    function exportJsonBackup() {
+      triggerDownload(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }), `dakhl-o-kharj-backup-${getTodayShamsi().replace(/\//g, '-')}.json`);
+      showToast('بکاپ JSON دانلود شد');
+    }
+    function copyJsonBackup() { copyText(JSON.stringify(state, null, 2), 'متن JSON'); }
+    function openJsonPasteModal() {
+      openModal(`
+        <div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold text-white">چسباندن متن JSON</h3><button onclick="closeModal()" class="text-zinc-400 text-lg px-2">×</button></div>
+        <textarea id="json-paste-input" rows="7" placeholder='{"accounts":[...],"transactions":[...]}' class="obs-input w-full p-3 text-[11px] font-mono num-ltr mb-3" dir="ltr"></textarea>
+        <div class="flex gap-2"><button onclick="parsePastedJson()" class="btn-emerald flex-1 py-2.5 text-xs">بررسی</button><button onclick="closeModal()" class="btn-ghost px-4 py-2.5 text-xs">انصراف</button></div>
+      `);
+    }
+    function parsePastedJson() {
+      const rawText = (document.getElementById('json-paste-input')?.value || '').trim();
+      if (!rawText) { showToast('متن JSON را وارد کنید', 'error'); return; }
+      try { showImportPreviewModal(JSON.parse(rawText)); } catch { showToast('ساختار JSON نامعتبر است', 'error'); }
+    }
+    let pendingImportedState = null;
+    function showImportPreviewModal(rawParsed) {
+      pendingImportedState = migrateAnyBackupToV3(rawParsed);
+      openModal(`
+        <h3 class="text-sm font-bold text-white mb-2">بازیابی بکاپ JSON</h3>
+        <div class="grid grid-cols-2 gap-2 text-xs mb-4">
+          <div class="bg-white/[0.04] rounded-xl p-2.5">تراکنش‌ها: <strong>${pendingImportedState.transactions.length}</strong></div>
+          <div class="bg-white/[0.04] rounded-xl p-2.5">کارت‌ها: <strong>${pendingImportedState.accounts.length}</strong></div>
+          <div class="bg-white/[0.04] rounded-xl p-2.5">اقساط: <strong>${pendingImportedState.installments.length}</strong></div>
+          <div class="bg-white/[0.04] rounded-xl p-2.5">بدهی/اهداف: <strong>${pendingImportedState.debts.length + pendingImportedState.goals.length}</strong></div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <button onclick="applyImportedState('merge')" class="btn-emerald w-full py-2.5 text-xs">ادغام هوشمند (Merge)</button>
+          <button onclick="applyImportedState('replace')" class="btn-ghost w-full py-2.5 text-xs">جایگزینی کامل (Replace)</button>
+        </div>
+      `);
+    }
+    function handleJsonImportFile(event) {
+      const file = event.target.files?.[0]; event.target.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { try { showImportPreviewModal(JSON.parse(reader.result)); } catch { showToast('فایل JSON نامعتبر است', 'error'); } };
+      reader.readAsText(file);
+    }
+    function applyImportedState(mode) {
+      if (!pendingImportedState) return;
+      if (mode === 'replace') state = pendingImportedState;
+      else {
+        const mergeById = (cur, inc) => { const m = new Map(cur.map(x => [x.id, x])); inc.forEach(x => { if (!m.has(x.id)) m.set(x.id, x); }); return Array.from(m.values()); };
+        state.categories = mergeById(state.categories, pendingImportedState.categories);
+        state.accounts = mergeById(state.accounts, pendingImportedState.accounts);
+        state.transactions = mergeById(state.transactions, pendingImportedState.transactions);
+        state.installments = mergeById(state.installments, pendingImportedState.installments);
+        state.debts = mergeById(state.debts, pendingImportedState.debts);
+        state.goals = mergeById(state.goals, pendingImportedState.goals);
+      }
+      pendingImportedState = null; saveState(); applyDockSettings(); closeModal(); renderAll(); showToast('بازیابی انجام شد');
+    }
+
+    function exportCsvTransactions() {
+      const headers = ['تاریخ', 'ساعت', 'نوع', 'مبلغ (تومان)', 'عنوان', 'دسته‌بندی', 'حساب', 'یادداشت'];
+      const rows = state.transactions.map(t => [t.date, t.time, t.type === 'income' ? 'درآمد' : 'هزینه', t.amount, `"${(t.title || '').replace(/"/g, '""')}"`, `"${getCategory(t.categoryId).name}"`, `"${getAccount(t.accountId)?.title || ''}"`, `"${(t.note || '').replace(/"/g, '""')}"`]);
+      triggerDownload(new Blob(['\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n')], { type: 'text/csv;charset=utf-8;' }), `transactions-${getTodayShamsi().replace(/\//g, '-')}.csv`);
+      showToast('فایل CSV دانلود شد');
+    }
+
+    function openAddCategoryModal() {
+      openModal(`<h3 class="text-sm font-bold text-white mb-3">دسته‌بندی جدید</h3><form onsubmit="saveNewCategory(event)" class="flex flex-col gap-3"><div class="grid grid-cols-4 gap-2"><input id="cat-icon" type="text" value="✨" maxlength="2" class="obs-input px-3 py-2 text-center text-base" /><input id="cat-name" type="text" required placeholder="نام دسته" class="obs-input col-span-3 px-3 py-2 text-xs" /></div><button type="submit" class="btn-emerald w-full py-2.5 text-xs">افزودن</button></form>`);
+    }
+    function saveNewCategory(e) {
+      e.preventDefault();
+      const icon = document.getElementById('cat-icon').value.trim() || '📌';
+      const name = document.getElementById('cat-name').value.trim();
+      if (!name) return;
+      state.categories.push({ id: uid('cat'), name, icon, type: 'both' });
+      saveState(); closeModal(); renderAll(); showToast('اضافه شد');
+    }
+    function deleteCategory(id) { state.categories = state.categories.filter(c => c.id !== id); saveState(); renderAll(); }
+
+    function openClearDataModal() {
+      openModal(`<h3 class="text-sm font-bold text-rose-400 mb-2">پاک‌سازی کامل؟</h3><p class="text-xs text-zinc-400 mb-4">همه اطلاعات حذف و برنامه به حالت خام برمی‌گردد.</p><div class="flex gap-2"><button onclick="confirmClearAllData()" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white text-xs font-bold">پاک شود</button><button onclick="closeModal()" class="btn-ghost px-4 py-2.5 text-xs">انصراف</button></div>`);
+    }
+    function confirmClearAllData() {
+      localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(DEDUP_KEY);
+      state = createCleanInitialState(); saveState(); applyDockSettings(); closeModal(); renderAll(); showToast('برنامه خام شد');
+    }
+
+    let pinBuffer = '';
+    function showPinLockIfEnabled() {
+      if (state.settings?.pinEnabled && state.settings?.pinCode?.length === 4) {
+        pinBuffer = ''; updatePinDots();
+        const scr = document.getElementById('pin-lock-screen'); scr.classList.remove('hidden'); scr.classList.add('flex');
+      }
+    }
+    function updatePinDots() {
+      document.querySelectorAll('.pin-dot').forEach((dot, idx) => {
+        if (idx < pinBuffer.length) dot.classList.add('bg-emerald-400', 'border-emerald-400');
+        else dot.classList.remove('bg-emerald-400', 'border-emerald-400');
+      });
+    }
+    function enterPinDigit(d) {
+      if (pinBuffer.length >= 4) return;
+      pinBuffer += d; updatePinDots();
+      if (pinBuffer.length === 4) {
+        if (pinBuffer === state.settings.pinCode) {
+          document.getElementById('pin-lock-screen').classList.add('hidden');
+          document.getElementById('pin-lock-screen').classList.remove('flex');
+        } else {
+          document.getElementById('pin-prompt-text').textContent = 'رمز اشتباه است!';
+          setTimeout(() => { pinBuffer = ''; updatePinDots(); }, 300);
+        }
+      }
+    }
+    function backspacePinDigit() { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); }
+    function clearPinInput() { pinBuffer = ''; updatePinDots(); }
+
+    function openPinSetupModal() {
+      openModal(`<h3 class="text-sm font-bold text-white mb-3">قفل رمزی ۴ رقمی</h3><input id="new-pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="رمز ۴ رقمی" class="obs-input w-full px-3 py-3 text-center text-lg tracking-widest num-ltr mb-3" /><div class="flex flex-col gap-2"><button onclick="savePinSetting()" class="btn-emerald w-full py-2.5 text-xs">ذخیره</button>${state.settings.pinEnabled ? `<button onclick="disablePinSetting()" class="btn-ghost w-full py-2.5 text-xs text-rose-400">خاموش کردن رمز</button>` : ''}</div>`);
+    }
+    function savePinSetting() {
+      const code = normalizeDigits(document.getElementById('new-pin-input').value).replace(/\D/g, '');
+      if (code.length !== 4) { showToast('رمز باید ۴ رقم باشد', 'error'); return; }
+      state.settings.pinEnabled = true; state.settings.pinCode = code; saveState(); closeModal(); renderSettingsTab(); showToast('رمز فعال شد');
+    }
+    function disablePinSetting() { state.settings.pinEnabled = false; state.settings.pinCode = ''; saveState(); closeModal(); renderSettingsTab(); showToast('رمز خاموش شد'); }
+
+    /* =========================================================================
+       17. INITIALIZATION
+       ========================================================================= */
+    function hideSplashScreen() {
+      const splash = document.getElementById('app-splash-screen');
+      if (!splash) return;
+      splash.classList.add('splash-hide');
+      setTimeout(() => splash.remove(), 420);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme(currentTheme);
+      const splashHolder = document.getElementById('splash-logo-holder');
+      if (splashHolder) splashHolder.innerHTML = APP_LOGO_SVG;
+      document.getElementById('header-logo').innerHTML = APP_LOGO_SVG;
+      document.getElementById('pin-logo-holder').innerHTML = APP_LOGO_SVG;
+      initDynamicPwaAssets();
+      applyDockSettings();
+      showPinLockIfEnabled();
+      switchTab('dashboard');
+      setTimeout(() => notifyDueInstallments(false), 1200);
+      checkUrlForMacroDroidSms();
+      setTimeout(hideSplashScreen, 550);
+    });
+    window.addEventListener('load', () => setTimeout(hideSplashScreen, 350));
+  </script>
+</body>
+</html>
