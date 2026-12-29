@@ -1,7 +1,7 @@
 // Bump version when publishing changed UI assets.
 const scopeURL = self.registration.scope;
 const prefix = 'taraz:' + scopeURL + ':';
-const version = prefix + 'v1';
+const version = prefix + 'v2';
 const shell = [
   'index.html', 'css/style.css', 'manifest.json',
   'js/accounting.js', 'js/api.js', 'js/app.js', 'js/pdf-export.js',
@@ -43,6 +43,7 @@ self.addEventListener('install', event => {
     await Promise.allSettled(shell.slice(0, 2).map(async url => {
       await preload(cache, await (await cache.match(url)).text());
     }));
+    await self.skipWaiting();
   })());
 });
 self.addEventListener('activate', event => {

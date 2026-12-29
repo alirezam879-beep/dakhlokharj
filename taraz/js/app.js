@@ -91,7 +91,7 @@ function render(){
  main.innerHTML=row('<h1>'+pages[page]+'</h1>'+(![S,'report'].includes(page)?btn('new:'+page,'＋ افزودن','primary'):''))
  if(page===T)transactions()
  else if(page==='report')reports()
- else if(page===S)main.innerHTML+=grid(box('<h2>دفتر و اتصال</h2><p>'+esc(setting('name'))+'</p><div class="row">'+btn('setup','اتصال گوگل شیت')+btn('profile','سربرگ و مالیات')+btn('pin','رمز ورود')+'</div>')+box('<h2>پشتیبان و خروجی</h2><div class="row">'+btn('backup','پشتیبان JSON')+btn('restore','بازیابی')+btn('excel','اکسل کامل شیت')+'</div>')+(conflict?box('<p>تعارض نسخه‌ها. ابتدا پشتیبان بگیرید.</p>'+btn('remote','پذیرش شیت')+btn('force','جایگزینی شیت با این دستگاه','bad')):''))
+ else if(page===S)main.innerHTML+=grid(box('<h2>دفتر و اتصال</h2><p>'+esc(setting('name'))+'</p><div class="row">'+btn('setup','اتصال گوگل شیت')+btn('phone','اتصال گوشی','primary')+btn('profile','سربرگ و مالیات')+btn('pin','رمز ورود')+'</div>')+box('<h2>پشتیبان و خروجی</h2><div class="row">'+btn('backup','پشتیبان JSON')+btn('restore','بازیابی')+btn('excel','اکسل کامل شیت')+'</div>')+(conflict?box('<p>تعارض نسخه‌ها. ابتدا پشتیبان بگیرید.</p>'+btn('remote','پذیرش شیت')+btn('force','جایگزینی شیت با این دستگاه','bad')):''))
  else main.innerHTML+=grid(db[page].slice().reverse().map(x=>card(page,x)).join('')||box('اولین مورد را با دکمه افزودن ثبت کنید.'))
  }
  if(hidden)all('main td,main .card .value').forEach(e=>{if(/[۰-۹0-9]/.test(e.textContent)&&!e.querySelector('button'))e.classList.add('money')});if(!url&&page==='home')main.insertAdjacentHTML('beforeend','<p>اطلاعات نمونه فقط روی این دستگاه هستند. '+btn('setup','اتصال به گوگل شیت')+'</p>')
@@ -171,8 +171,24 @@ function printDoc(id){check(!hidden,'ابتدا نمایش مبالغ را فع�
 function download(name,data,type='application/json'){
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
+
+function phoneGuide(){
+ return '<ol style="padding-inline-start:22px;line-height:2;margin:8px 0"><li>در گوشی، لینک همین وب‌اپ را در Chrome یا Safari باز کنید. برای نصب، در اندروید از منوی مرورگر و در آیفون از منوی اشتراک‌گذاری، «افزودن به صفحهٔ اصلی» را بزنید و برنامه را از آیکون آن باز کنید.</li><li>در دستگاه متصل به دفتر، «تنظیمات ← اتصال گوشی» را باز کنید. در صفحهٔ کوچک ابتدا «بیشتر» را بزنید.</li><li>نشانی سرویس و توکن را جداگانه با مدیر رمز شخصی خود به گوشی منتقل کنید.</li><li>در گوشی، در فرم اتصال گوگل شیت، نشانی دارای پسوند <b dir="ltr">/exec</b> را در <b dir="ltr">Web App URL</b> و توکن را در <b dir="ltr">Secret Token</b> بچسبانید. اگر در حالت آزمایشی هستید، «نسخه آزمایشی» را بالای صفحه بزنید.</li><li>«اتصال» را بزنید. وقتی «آنلاین» ظاهر شد نام دفتر را بررسی کنید. پیش از ویرایش روی دستگاه دیگر، منتظر پایان ذخیره بمانید و دکمهٔ «آنلاین» را در دستگاه دوم بزنید.</li></ol><small>توکن اجازهٔ خواندن و تغییر کل دفتر را می‌دهد. آن را در چت، عکس یا لینک به اشتراک نگذارید. بعد از انتقال، حافظهٔ کپی را پاک کنید. پین ورود هر دستگاه جداست.</small>'
+}
+function phonePanel(){
+ if(!url||!token)return connect()
+ modal.innerHTML=row('<h2>اتصال گوشی</h2>'+btn('close','×'))+'<p>دفتر '+esc(setting('name'))+'</p><div class="row">'+btn('phoneLink','کپی لینک وب‌اپ')+btn('phoneURL','کپی نشانی سرویس')+btn('phoneSecret','کپی توکن','primary')+'</div><div id="err" role="status"></div>'+phoneGuide()
+ if(!modal.open)modal.showModal()
+}
+function phoneAccess(){
+ if(!local('pin'))return phonePanel()
+ form('تأیید پین',field('code','پین این دستگاه','','password',true),async r=>{
+ check(await pinHash(digits(r.code),local('salt'))===local('pin'),'پین اشتباه است')
+ phonePanel();return false
+ },'ادامه')
+}
 function connect(){
- form('اتصال به Google Sheets','<p class="full">نشانی و توکن روی همین مرورگر ذخیره می‌شوند. فقط از دستگاه شخصی استفاده کنید. دفتر آزمایشی جداست و به شیت منتقل نمی‌شود.</p>'+req('url','Web App URL',url||'')+field('token','Secret Token','','password',true)+(!url?btn('close','ادامه با دفتر آزمایشی'):''),async r=>{
+ form('اتصال به Google Sheets','<details class="full"><summary style="color:var(--accent);cursor:pointer;font-weight:bold">راهنمای اتصال گوشی به دفتر فعلی</summary>'+phoneGuide()+'</details><p class="full">نشانی و توکن روی همین مرورگر ذخیره می‌شوند. فقط از دستگاه شخصی استفاده کنید. دفتر آزمایشی جداست و به شیت منتقل نمی‌شود.</p>'+req('url','Web App URL',url||'')+field('token','Secret Token','','password',true)+(!url?btn('close','ادامه با دفتر آزمایشی'):''),async r=>{
  check(!state.queue.length||url===r.url,'ابتدا صف ارسال را تکمیل کنید')
  let a=await post('read',{},r.url,r.token.trim());validate(a.data);if(!state.queue.length&&(!url||url===r.url)){await new Promise((ok,no)=>{let t=cache.transaction('books','readwrite');t.objectStore('books').put({rev:a.rev,data:a.data,queue:[]},r.url);t.oncomplete=ok;t.onabort=()=>no(t.error)})}
  save('url',r.url);save('token',r.token.trim());location.reload()
@@ -210,6 +226,14 @@ async function act(a,el){
  case 'pin':pin(true);break
  case 'sync':if(url){if(conflict){page=S;ledger=null;render()}else sync()}else connect();break
  case 'setup':connect();break
+ case 'phone':phoneAccess();break
+ case 'phoneLink':case 'phoneURL':case 'phoneSecret':{
+ if(!modal.open||!url||!token||!el.closest('#modal'))return
+ if(op==='phoneSecret'&&!confirm('توکن دسترسی کامل به دفتر در حافظهٔ کپی دستگاه قرار می‌گیرد. کپی شود؟'))return
+ await navigator.clipboard.writeText(op==='phoneSecret'?token:op==='phoneURL'?url:location.origin+location.pathname)
+ $('#err').textContent=({'phoneLink':'لینک وب‌اپ','phoneURL':'نشانی سرویس','phoneSecret':'توکن'})[op]+' کپی شد.'
+ break
+ }
  case 'close':modal.close();break
  case 'new':create(id);break
  case 'prev':case 'next':month=shift(month,op==='next'?1:-1);render();break
